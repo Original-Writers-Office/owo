@@ -2,14 +2,22 @@
     import Search from "#lib/components/Widgets/Search.svelte";
     import Icon from "@iconify/svelte"
 </script>
-<main class="grid grid-cols-3 py-2 items-center justify-items-center">
-    <div class="w-full text-center text-xl">
+
+<main class="md:grid md:grid-cols-3 flex py-2 items-center justify-items-center">
+    <div class="hidden md:flex w-full text-center text-xl">
         <h1>Original Writers Office</h1>
     </div>
+
+    <div class="ml-auto md:hidden flex items-center px-1">
+        <button class="text-ui opacity-70 p-3 bg-black rounded-md">
+            <Icon icon="material-symbols:house-rounded" />
+        </button>
+    </div>
+
     <div class="w-full">
         <Search />
     </div>
-    <div class="w-full flex items-center">
+    <div class="hidden md:flex w-full items-center">
         <!-- <main class="text-ui mx-auto">
             <div>
                 <button>
@@ -17,5 +25,11 @@
                 </button>
             </div>
         </main> -->
+    </div>
+
+    <div class="ml-auto md:hidden flex items-center px-1">
+        <button class="text-ui opacity-70 p-3 bg-black rounded-md">
+            <Icon icon="material-symbols:menu-rounded" />
+        </button>
     </div>
 </main>
