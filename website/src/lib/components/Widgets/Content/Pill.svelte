@@ -1,13 +1,7 @@
 <script>
     import CoverPlaceholder from "#lib/assets/images/placeholder/cover.avif"
     import Badge from "../Badge.svelte";
-    const { badge = {} } = $props()
-    const badgeColors = {
-      'HOT': "bg-pink-700",
-      'WARM': "bg-yellow-800",
-      'COLD': "bg-indigo-950"
-    }
-    const badgeColor = badgeColors['HOT']
+    const { badge = {}, showBadge = true } = $props()
 </script>
 
 <div class="relative">
@@ -17,6 +11,8 @@
     </main>
 
     <div class="absolute -right-0.75 -bottom-0.75 text-[12px]">
-        <Badge theme="badge-hot" text="3h ago" />
+        {#if showBadge}
+            <Badge theme="badge-hot" text="3h ago" />
+        {/if}
     </div>
 </div>
