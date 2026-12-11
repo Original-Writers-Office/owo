@@ -1,5 +1,15 @@
 {
-  "extends": "astro/tsconfigs/strict",
-  "include": [".astro/types.d.ts", "**/*"],
-  "exclude": ["dist"]
+	"extends": "$app/tsconfig",
+	"compilerOptions": {
+		"strict": true,
+		"types": [
+			"$app/types",
+			"node"
+		]
+	},
+	"include": [
+		"src",
+		"vite.config.ts",
+		"drizzle.config.ts"
+	]
 }
