@@ -16,7 +16,7 @@
     <Nav />
 
     <!-- Showcase Section? -->
-    <section class="w-full min-h-20">
+    <section class="w-full min-h-20 min-w-0">
         <ShowcaseReelSection />
     </section>
 
@@ -26,7 +26,7 @@
     </section>
 
     <!-- Reading History Section -->
-    <section class="w-full min-h-20">
+    <section class="w-full min-h-20 min-w-0">
         <ReadingHistorySection />
     </section>
 

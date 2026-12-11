@@ -1,5 +1,6 @@
 <script>
     import CoverPlaceholder from "#lib/assets/images/placeholder/cover.avif"
+    import Badge from "../Badge.svelte";
     const { badge = {} } = $props()
     const badgeColors = {
       'HOT': "bg-pink-700",
@@ -15,7 +16,7 @@
         <h1 class="opacity-70 truncate px-2">Lord of the Mysteries</h1>
     </main>
 
-    <div class="absolute right-0 -bottom-0.75 px-2 py-0.1 rounded-full {badgeColor}">
-        <h1 class="opacity-70 text-[12px]">{badge.text}</h1>
+    <div class="absolute -right-0.75 -bottom-0.75 text-[12px]">
+        <Badge theme="badge-hot" text="3h ago" />
     </div>
 </div>

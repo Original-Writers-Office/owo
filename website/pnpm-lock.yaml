@@ -8,7 +8,13 @@ importers:
 
   .:
     dependencies:
+      '@fontsource-variable/league-gothic':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@fontsource-variable/plus-jakarta-sans':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/notable':
         specifier: ^5.3.1
         version: 5.3.1
     devDependencies:
@@ -512,8 +518,14 @@ packages:
     cpu: [x64]
     os: [win32]
 
+  '@fontsource-variable/league-gothic@5.3.1':
+    resolution: {integrity: sha512-u4XcsixkEvszCAhZSE1bH1kY+NHFfivNRwt+JDab3BXkhJnpXZlsLBJNevx0Gn6EZ6pZAr+FLFH07OPsoPY4kA==}
+
   '@fontsource-variable/plus-jakarta-sans@5.3.1':
     resolution: {integrity: sha512-gAU0yNCltN+rvUKNdc5KkVfI8fli4yNd9LFvxQd+EQ7qArbV9CmcfrrDQMZvKYQat6XDqpQSOVZr0OKOJopqEg==}
+
+  '@fontsource/notable@5.3.1':
+    resolution: {integrity: sha512-GsjU8hjfbaclyT/X1E8I75RxwW4sv9e3jMwuVOu40dLuP+f6FZ91ZC1puAfPqJbZkwh6Xe8eNCfk6g2o1m5ZZw==}
 
   '@iconify/svelte@5.2.5':
     resolution: {integrity: sha512-NaWPXgANsGqPgWFO09vAvHBVmQLlsasDnkLijiNKroh/HU7kpRthFh25yF1HSLBKVtmlg2UFPbYEncTJQCUi4Q==}
@@ -1462,7 +1474,11 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
+  '@fontsource-variable/league-gothic@5.3.1': {}
+
   '@fontsource-variable/plus-jakarta-sans@5.3.1': {}
+
+  '@fontsource/notable@5.3.1': {}
 
   '@iconify/svelte@5.2.5(svelte@5.60.2)':
     dependencies:

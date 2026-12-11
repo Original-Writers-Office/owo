@@ -36,6 +36,8 @@
 		"vite": "^8.3.8"
 	},
 	"dependencies": {
-		"@fontsource-variable/plus-jakarta-sans": "^5.3.1"
+		"@fontsource-variable/league-gothic": "^5.3.1",
+		"@fontsource-variable/plus-jakarta-sans": "^5.3.1",
+		"@fontsource/notable": "^5.3.1"
 	}
 }
