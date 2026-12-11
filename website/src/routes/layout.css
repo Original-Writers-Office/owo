@@ -31,3 +31,7 @@
         @apply bg-main font-ui text-text;
     }
 }
+
+body {
+    background-color: var(--theme-main-dark);
+}

@@ -5,7 +5,7 @@
 
 <main class="md:grid md:grid-cols-3 flex py-2 items-center justify-items-center">
     <div class="hidden md:flex w-full text-center text-xl">
-        <h1>Original Writers Office</h1>
+        <h1 class="mx-auto opacity-70">Original Writers Office</h1>
     </div>
 
     <div class="ml-auto md:hidden flex items-center px-1">

@@ -2,6 +2,7 @@
 	import './layout.css';
 	import favicon from '#lib/assets/favicon.svg';
 	import type { LayoutProps } from './$types';
+    import Footer from '#lib/components/Sections/Footer.svelte';
 
 	let { children }: LayoutProps = $props();
 </script>
@@ -13,3 +14,4 @@
 <main class="page">
     {@render children()}
 </main>
+<Footer />
