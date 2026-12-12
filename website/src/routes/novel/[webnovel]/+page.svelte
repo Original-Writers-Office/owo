@@ -1,20 +1,17 @@
 <script lang="ts">
     import Tag from '#lib/components/Widgets/Tag.svelte'
     import Badge from '#lib/components/Widgets/Badge.svelte'
-    import Nav from '#lib/components/Elements/Nav.svelte'
     import CoverPlaceholder from '#lib/assets/images/placeholder/cover.avif'
     
     const { params } = $props();
     const novelSlug = params.webnovel;
 </script>
 
-<main class="flex flex-col gap-3 items-center mx-auto min-w-0">
-    <Nav />
-
+<main class="flex flex-col mt-3 items-center mx-auto min-w-0">
     <div class="min-w-0 min-h-0 flex md:flex-row flex-col gap-2.5">
-        <button class="mx-auto w-[70%] md:w-130 cursor-pointer hover:border-white/30 overflow-hidden border-2 border-transparent rounded-md">
+        <a href={`/novel/${novelSlug}/covers`} class="mx-auto w-[70%] md:w-150 cursor-pointer hover:border-white/30 overflow-hidden border-2 border-transparent rounded-md">
             <img class="" src={CoverPlaceholder} alt="Cover"/>
-        </button>
+        </a>
 
         <!-- NOVEL INFORMATION -->
         <div class="flex flex-col min-w-0 w-full">
