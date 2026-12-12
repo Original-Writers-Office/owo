@@ -7,7 +7,7 @@
 
 <main class="md:grid md:grid-cols-3 flex py-2 items-center justify-items-center">
     <div class="hidden md:flex w-full text-center text-xl">
-        <h1 class="mx-auto opacity-70">Original Writers Office</h1>
+        <a href="/" class="hover:opacity-100 mx-auto opacity-70">Original Writers Office</a>
     </div>
 
     <div class="ml-auto md:hidden flex items-center px-1">
@@ -20,7 +20,7 @@
         <Search />
     </div>
     <div class="hidden md:flex w-full md:items-center opacity-70">
-        <main class="text-ui ml-auto flex items-center gap-1">
+        <main class="text-ui mx-auto flex items-center gap-1">
             <!-- CREATE -->
             <button class="cursor-pointer hover:bg-white/7 rounded-full text-ui overflow-hidden p-2">
                 <Icon icon="material-symbols:add-rounded"/>
