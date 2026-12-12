@@ -7,20 +7,17 @@
 
 :root {
     /* OWO Main Theme */
-    --theme-main: #FFE0E0;
     --theme-font: "Plus Jakarta Sans Variable";
     --theme-title: "League Gothic Variable";
     --theme-text: #F5F5F7;
-
     /* OWO Main Dark Theme */
-    --theme-main-dark: #0D0D0D;
-    --theme-main-dark-background: linear-gradient(180deg,rgba(13, 13, 13, 1) 0%, rgba(18, 17, 17, 1) 100%);
-
+    --theme-main: #0D0D0D;
+    --theme-main-background: linear-gradient(180deg,rgba(13, 13, 13, 1) 0%, rgba(18, 17, 17, 1) 100%);
     --icon-size: 24px;
 }
 
-@theme {
-    --background-image-main: var(--theme-main-dark-background);
+@theme inline {
+    --background-image-main: var(--theme-main-background);
     --font-ui: var(--theme-font);
     --font-title: var(--theme-title);
     --color-text: var(--theme-text);
@@ -51,6 +48,24 @@
     }
 }
 
-body {
-    background-color: var(--theme-main-dark);
+@utility scrollbar {
+    @apply no-scrollbar;
+  /*scrollbar-width: thin;
+  scrollbar-color: #0D0D0D black;
+  */
+}
+@utility no-scrollbar {
+  /* Firefox */
+  scrollbar-width: none;
+  /* IE and Edge */
+  -ms-overflow-style: none;
+  /* Chrome, Safari, and Opera */
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+html, body {
+    background-color: var(--theme-main);
+    @apply no-scrollbar;
 }
