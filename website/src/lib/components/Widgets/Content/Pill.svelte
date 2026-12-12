@@ -5,12 +5,12 @@
 </script>
 
 <div class="relative">
-    <main class="group cursor-pointer flex flex-row items-center bg-white/2 border border-white/10 rounded-md overflow-hidden">
+    <main class="group cursor-pointer flex flex-row items-center bg-white/2 hover:bg-white/10 border border-white/10 rounded-md overflow-hidden">
         <img alt="cover-art" src={CoverPlaceholder} class=" m-1 rounded-md aspect-3/4 w-9 overflow-hidden">
         <h1 class="opacity-70 truncate px-2">Lord of the Mysteries</h1>
     </main>
 
-    <div class="absolute -right-0.75 -bottom-0.75 text-[12px]">
+    <div class="absolute -right-0.75 -bottom-0.75 text-[8px] md:text-[12px]">
         {#if showBadge}
             <Badge theme="badge-hot" text="3h ago" />
         {/if}

@@ -9,6 +9,7 @@
 
 <svelte:head>
 	<link rel="icon" href={favicon} />
+	<title>Original Writers' Office - Read and Write Webnovels for Free!</title>
 </svelte:head>
 
 <main class="page">
