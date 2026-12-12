@@ -22,11 +22,11 @@
     </main>
     
     {#if searchQueryString.length > 0}
-        <div class="absolute backdrop-blur-2xl opacity-70 p-3 top-11 z-10 bg-black/90 rounded-b-md min-h-20 w-full">
+        <div class="absolute backdrop-blur-xl opacity-100 p-3 top-11 z-10 bg-black/90 rounded-b-md min-h-20 w-full">
             {#if searchQueryResults.length == 0}
-                <h1 class="px-1 text-[12px] truncate">No Results for '{searchQueryString}'</h1>
+                <h1 class="opacity-70 px-1 text-[12px] truncate">No Results for '{searchQueryString}'</h1>
             {:else}
-                <h1 class="px-1 text-[12px] truncate">Results for '{searchQueryString}'</h1>
+                <h1 class="opacity-70 px-1 text-[12px] truncate">Results for '{searchQueryString}'</h1>
             {/if}
 
             {#if tagResults.length > 0}

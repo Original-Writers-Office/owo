@@ -11,9 +11,9 @@
     </div>
 
     <div class="ml-auto md:hidden flex items-center px-1">
-        <button class="text-ui opacity-70 p-3 bg-black rounded-md">
+        <a href="/" class="text-ui opacity-70 p-3 bg-black rounded-md">
             <Icon icon="material-symbols:house-rounded" />
-        </button>
+        </a>
     </div>
 
     <div class="w-full">
