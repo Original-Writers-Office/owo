@@ -1,6 +1,7 @@
 <script lang="ts">
     // Navbar
     import Nav from "#lib/components/Elements/Nav.svelte";
+    import Footer from "#lib/components/Sections/Footer.svelte";
     
     // Sections
     import HighestRatedSection from "#lib/components/Sections/Home/HighestRated.svelte";
@@ -58,4 +59,7 @@
         <MostBookmarkedSection />
     </section>
 
+    <section class="min-w-0">
+        <Footer />
+    </section>
 </main>

@@ -1,6 +1,8 @@
 <script>
     import Search from "#lib/components/Widgets/Search.svelte";
     import Icon from "@iconify/svelte"
+
+    import ProfilePicPlaceholder from "#lib/assets/images/placeholder/profile.webp"
 </script>
 
 <main class="md:grid md:grid-cols-3 flex py-2 items-center justify-items-center">
@@ -17,14 +19,27 @@
     <div class="w-full">
         <Search />
     </div>
-    <div class="hidden md:flex w-full items-center">
-        <!-- <main class="text-ui mx-auto">
-            <div>
-                <button>
-                    <Icon icon="material-symbols:person" />
-                </button>
-            </div>
-        </main> -->
+    <div class="hidden md:flex w-full md:items-center opacity-70">
+        <main class="text-ui ml-auto flex items-center gap-1">
+            <!-- CREATE -->
+            <button class="cursor-pointer hover:bg-white/7 rounded-full text-ui overflow-hidden p-2">
+                <Icon icon="material-symbols:add-rounded"/>
+            </button>
+            
+            <!-- FILTER -->
+            <button class="cursor-pointer hover:bg-white/7 rounded-full text-ui overflow-hidden p-2">
+                <Icon icon="material-symbols:filter-alt"/>
+            </button>
+
+            <!-- NOTIFICATION -->
+            <button class="cursor-pointer hover:bg-white/7 rounded-full text-ui overflow-hidden p-2">
+                <Icon icon="material-symbols:notifications-rounded"/>
+            </button>
+            
+            <button class="cursor-pointer hover:bg-white/7 rounded-full overflow-hidden w-12 flex items-center">
+                <img alt="Your Profile-Pic" class="w-12" src={ProfilePicPlaceholder} />
+            </button>
+        </main>
     </div>
 
     <div class="ml-auto md:hidden flex items-center px-1">

@@ -15,4 +15,3 @@
 <main class="page">
     {@render children()}
 </main>
-<Footer />
