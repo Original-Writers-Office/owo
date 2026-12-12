@@ -1,10 +1,10 @@
 class ApplicationState {
   // "SHOW" || "HIDE" || "MINIMIZE"
-  showShowcaseReel: "SHOW" | "HIDE" | "MINIMIZE" = $state("SHOW");
+  showShowcaseReel: "SHOW" | "HIDE" | "MINIMIZE" = $state("HIDE");
   setShowcaseReel(value: "SHOW" | "HIDE" | "MINIMIZE") { this.showShowcaseReel = value }
   
   constructor() {
-    this.showShowcaseReel = "SHOW";
+    this.showShowcaseReel = "HIDE";
   }
 }
 

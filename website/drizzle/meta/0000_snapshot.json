@@ -1,0 +1,566 @@
+{
+  "id": "0917ba1a-6154-4e26-ae85-d05bf52edb85",
+  "prevId": "00000000-0000-0000-0000-000000000000",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.bookmarks": {
+      "name": "bookmarks",
+      "schema": "",
+      "columns": {
+        "userId": {
+          "name": "userId",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "readingStatus": {
+          "name": "readingStatus",
+          "type": "reading_status",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'READING'"
+        },
+        "contentId": {
+          "name": "contentId",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "addedAt": {
+          "name": "addedAt",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updatedAt": {
+          "name": "updatedAt",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "bookmarks_userId_user_userId_fk": {
+          "name": "bookmarks_userId_user_userId_fk",
+          "tableFrom": "bookmarks",
+          "tableTo": "user",
+          "columnsFrom": [
+            "userId"
+          ],
+          "columnsTo": [
+            "userId"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "bookmarks_contentId_content_contentId_fk": {
+          "name": "bookmarks_contentId_content_contentId_fk",
+          "tableFrom": "bookmarks",
+          "tableTo": "content",
+          "columnsFrom": [
+            "contentId"
+          ],
+          "columnsTo": [
+            "contentId"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.comments": {
+      "name": "comments",
+      "schema": "",
+      "columns": {
+        "commentId": {
+          "name": "commentId",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "commentAuthor": {
+          "name": "commentAuthor",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "commentDate": {
+          "name": "commentDate",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "onChapterId": {
+          "name": "onChapterId",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "commentContent": {
+          "name": "commentContent",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "upvotes": {
+          "name": "upvotes",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "comments_commentAuthor_user_userId_fk": {
+          "name": "comments_commentAuthor_user_userId_fk",
+          "tableFrom": "comments",
+          "tableTo": "user",
+          "columnsFrom": [
+            "commentAuthor"
+          ],
+          "columnsTo": [
+            "userId"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "comments_onChapterId_content_chapters_contentChapterId_fk": {
+          "name": "comments_onChapterId_content_chapters_contentChapterId_fk",
+          "tableFrom": "comments",
+          "tableTo": "content_chapters",
+          "columnsFrom": [
+            "onChapterId"
+          ],
+          "columnsTo": [
+            "contentChapterId"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.content": {
+      "name": "content",
+      "schema": "",
+      "columns": {
+        "contentId": {
+          "name": "contentId",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "contentSlug": {
+          "name": "contentSlug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "contentAuthor": {
+          "name": "contentAuthor",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "contentTitle": {
+          "name": "contentTitle",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "contentDescription": {
+          "name": "contentDescription",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "createdAt": {
+          "name": "createdAt",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updatedAt": {
+          "name": "updatedAt",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "chapters": {
+          "name": "chapters",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "views": {
+          "name": "views",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "status": {
+          "name": "status",
+          "type": "content_status",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'ONGOING'"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "content_contentAuthor_user_userId_fk": {
+          "name": "content_contentAuthor_user_userId_fk",
+          "tableFrom": "content",
+          "tableTo": "user",
+          "columnsFrom": [
+            "contentAuthor"
+          ],
+          "columnsTo": [
+            "userId"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.content_chapters": {
+      "name": "content_chapters",
+      "schema": "",
+      "columns": {
+        "belongingToContentId": {
+          "name": "belongingToContentId",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "contentChapterId": {
+          "name": "contentChapterId",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "contentChapterIndex": {
+          "name": "contentChapterIndex",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "contentChapterTitle": {
+          "name": "contentChapterTitle",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "contentChapterReleaseDate": {
+          "name": "contentChapterReleaseDate",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "chapterContent": {
+          "name": "chapterContent",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "views": {
+          "name": "views",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "content_chapters_belongingToContentId_content_contentId_fk": {
+          "name": "content_chapters_belongingToContentId_content_contentId_fk",
+          "tableFrom": "content_chapters",
+          "tableTo": "content",
+          "columnsFrom": [
+            "belongingToContentId"
+          ],
+          "columnsTo": [
+            "contentId"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.content_covers": {
+      "name": "content_covers",
+      "schema": "",
+      "columns": {
+        "coverIndex": {
+          "name": "coverIndex",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "uploadDate": {
+          "name": "uploadDate",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "contentId": {
+          "name": "contentId",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "coverUrl": {
+          "name": "coverUrl",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "content_covers_contentId_content_contentId_fk": {
+          "name": "content_covers_contentId_content_contentId_fk",
+          "tableFrom": "content_covers",
+          "tableTo": "content",
+          "columnsFrom": [
+            "contentId"
+          ],
+          "columnsTo": [
+            "contentId"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.reviews": {
+      "name": "reviews",
+      "schema": "",
+      "columns": {
+        "reviewId": {
+          "name": "reviewId",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "reviewAuthor": {
+          "name": "reviewAuthor",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "reviewDroppedAt": {
+          "name": "reviewDroppedAt",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "reviewEditedAt": {
+          "name": "reviewEditedAt",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "reviewTitle": {
+          "name": "reviewTitle",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "reviewBody": {
+          "name": "reviewBody",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "reviewProvidedRating": {
+          "name": "reviewProvidedRating",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "reviewType": {
+          "name": "reviewType",
+          "type": "review_type",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'MIXED-FEELINGS'"
+        },
+        "reviewOfContentId": {
+          "name": "reviewOfContentId",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "views": {
+          "name": "views",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "reviews_reviewAuthor_user_userId_fk": {
+          "name": "reviews_reviewAuthor_user_userId_fk",
+          "tableFrom": "reviews",
+          "tableTo": "user",
+          "columnsFrom": [
+            "reviewAuthor"
+          ],
+          "columnsTo": [
+            "userId"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "reviews_reviewOfContentId_content_contentId_fk": {
+          "name": "reviews_reviewOfContentId_content_contentId_fk",
+          "tableFrom": "reviews",
+          "tableTo": "content",
+          "columnsFrom": [
+            "reviewOfContentId"
+          ],
+          "columnsTo": [
+            "contentId"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.user": {
+      "name": "user",
+      "schema": "",
+      "columns": {
+        "userId": {
+          "name": "userId",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "userName": {
+          "name": "userName",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "email": {
+          "name": "email",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "hashedPassword": {
+          "name": "hashedPassword",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "karma": {
+          "name": "karma",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {
+    "public.content_status": {
+      "name": "content_status",
+      "schema": "public",
+      "values": [
+        "ONGOING",
+        "ON-HIATUS",
+        "CANCELLED",
+        "COMPLETED"
+      ]
+    },
+    "public.reading_status": {
+      "name": "reading_status",
+      "schema": "public",
+      "values": [
+        "READING",
+        "COMPLETED",
+        "RE-READING",
+        "DROPPED",
+        "PLANNED-TO-READ"
+      ]
+    },
+    "public.review_type": {
+      "name": "review_type",
+      "schema": "public",
+      "values": [
+        "RECOMMENDED",
+        "MIXED-FEELINGS",
+        "NOT-RECOMMENDED"
+      ]
+    }
+  },
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}
