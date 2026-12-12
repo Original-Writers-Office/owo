@@ -9,7 +9,7 @@
 {#if type === 'NOVEL'}
     <!-- NOVEL WIDGET -->
     <main class="cursor-pointer w-full flex items-center gap-1 hover:bg-white/15 rounded-md overflow-hidden">
-        <img alt="cover-art" src={CoverPlaceholder} class="m-1 rounded-md aspect-3/4 h-20 object-fill overflow-hidden">
+        <img alt="cover-art" src={CoverPlaceholder} class="m-1 rounded-md h-20 object-fill overflow-hidden">
         <h1>Lord of the Mysteries</h1>
     </main>
 

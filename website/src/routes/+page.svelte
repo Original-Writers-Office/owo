@@ -49,7 +49,7 @@
     </section>
 
     <!-- Highest Rated Section -->
-    <section class="w-full min-h-20">
+    <section class="w-full min-h-20 min-w-0">
         <HighestRatedSection />
     </section>
 
