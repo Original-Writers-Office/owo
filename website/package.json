@@ -39,6 +39,7 @@
 		"@fontsource-variable/league-gothic": "^5.3.1",
 		"@fontsource-variable/plus-jakarta-sans": "^5.3.1",
 		"@fontsource/notable": "^5.3.1",
+		"better-auth": "^1.7.30",
 		"dotenv": "^18.0.10",
 		"drizzle-orm": "^0.45.4",
 		"isomorphic-dompurify": "^4.10.0",

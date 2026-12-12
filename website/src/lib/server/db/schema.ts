@@ -1,13 +1,100 @@
-import { pgEnum, pgTable, serial, integer, text, uuid, varchar, timestamp, bigint } from 'drizzle-orm/pg-core';
+import { pgEnum, pgTable, serial, integer, boolean, index, text, uuid, varchar, timestamp, bigint } from 'drizzle-orm/pg-core';
+import { relations } from "drizzle-orm";
+
 
 export const user = pgTable("user", {
-  userId: uuid().defaultRandom().notNull().primaryKey(),
-  userName: text().notNull(),
-  email: text().notNull(),
-  hashedPassword: varchar().notNull(),
+  id: text("id").primaryKey(),
+  username: text("name").notNull(),
+  email: text("email").notNull().unique(),
+  emailVerified: boolean("email_verified").default(false).notNull(),
+  image: text("image"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at")
+    .defaultNow()
+    .$onUpdate(() => /* @__PURE__ */ new Date())
+    .notNull(),
 
-  karma: bigint("karma", {mode: "number"}),
-})
+  karma: bigint("karma", { mode: "number" }).default(0),
+});
+
+export const session = pgTable(
+  "session",
+  {
+    id: text("id").primaryKey(),
+    expiresAt: timestamp("expires_at").notNull(),
+    token: text("token").notNull().unique(),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+    updatedAt: timestamp("updated_at")
+      .$onUpdate(() => /* @__PURE__ */ new Date())
+      .notNull(),
+    ipAddress: text("ip_address"),
+    userAgent: text("user_agent"),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+  },
+  (table) => [index("session_userId_idx").on(table.userId)],
+);
+
+export const account = pgTable(
+  "account",
+  {
+    id: text("id").primaryKey(),
+    accountId: text("account_id").notNull(),
+    providerId: text("provider_id").notNull(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    accessToken: text("access_token"),
+    refreshToken: text("refresh_token"),
+    idToken: text("id_token"),
+    accessTokenExpiresAt: timestamp("access_token_expires_at"),
+    refreshTokenExpiresAt: timestamp("refresh_token_expires_at"),
+    scope: text("scope"),
+    password: text("password"),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+    updatedAt: timestamp("updated_at")
+      .$onUpdate(() => /* @__PURE__ */ new Date())
+      .notNull(),
+  },
+  (table) => [index("account_userId_idx").on(table.userId)],
+);
+
+export const verification = pgTable(
+  "verification",
+  {
+    id: text("id").primaryKey(),
+    identifier: text("identifier").notNull(),
+    value: text("value").notNull(),
+    expiresAt: timestamp("expires_at").notNull(),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+    updatedAt: timestamp("updated_at")
+      .defaultNow()
+      .$onUpdate(() => /* @__PURE__ */ new Date())
+      .notNull(),
+  },
+  (table) => [index("verification_identifier_idx").on(table.identifier)],
+);
+
+export const userRelations = relations(user, ({ many }) => ({
+  sessions: many(session),
+  accounts: many(account),
+}));
+
+export const sessionRelations = relations(session, ({ one }) => ({
+  user: one(user, {
+    fields: [session.userId],
+    references: [user.id],
+  }),
+}));
+
+export const accountRelations = relations(account, ({ one }) => ({
+  user: one(user, {
+    fields: [account.userId],
+    references: [user.id],
+  }),
+}));
+
 
 export const contentStatus = pgEnum("content_status", [
   "ONGOING",
@@ -19,7 +106,7 @@ export const contentStatus = pgEnum("content_status", [
 export const content = pgTable("content", {
   contentId: uuid().defaultRandom().notNull().primaryKey(),
   contentSlug: text().notNull(),
-  contentAuthor: uuid().references(() => user.userId, { onDelete: 'no action' }),
+  contentAuthor: text().references(() => user.id, { onDelete: 'no action' }),
   contentTitle: text().notNull(),
   contentDescription: text().notNull(),
 
@@ -46,7 +133,7 @@ export const contentChapters = pgTable("content_chapters", {
 
 export const comments = pgTable("comments", {
   commentId: uuid().defaultRandom().primaryKey(),
-  commentAuthor: uuid().references(() => user.userId, { onDelete: "no action" }),
+  commentAuthor: text().references(() => user.id, { onDelete: "no action" }),
   commentDate: timestamp().notNull().defaultNow(),
   onChapterId: uuid().references(() => contentChapters.contentChapterId, { onDelete: "cascade" }),
 
@@ -61,7 +148,7 @@ export const reviewTypeEnum = pgEnum("review_type", [
 ])
 export const reviews = pgTable("reviews", {
   reviewId: uuid().defaultRandom().primaryKey(),
-  reviewAuthor: uuid().references(() => user.userId, { onDelete: "no action" }),
+  reviewAuthor: text().references(() => user.id, { onDelete: "no action" }),
   reviewDroppedAt: timestamp().notNull().defaultNow(),
   reviewEditedAt: timestamp().notNull().defaultNow(),
 
@@ -92,7 +179,7 @@ export const novelReadingStatus = pgEnum("reading_status", [
 ])
 
 export const bookmarks = pgTable("bookmarks", {
-  userId: uuid().references(() => user.userId, { onDelete: 'cascade' }),
+  userId: text().references(() => user.id, { onDelete: 'cascade' }),
   readingStatus: novelReadingStatus().notNull().default("READING"),
   contentId: uuid().references(() => content.contentId, { onDelete: "cascade" }),
   addedAt: timestamp().notNull().defaultNow(),
