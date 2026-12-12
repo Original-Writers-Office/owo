@@ -48,6 +48,81 @@
     }
 }
 
+@layer base {
+    article {
+            @apply max-w-2xl;
+    
+            & > h2:first-child {
+                @apply mt-0 pt-0 border-t-0;
+            }
+    
+            & h2 {
+                @apply font-title text-text text-4xl md:text-5xl uppercase mt-14 mb-4 pt-8 border-t border-white/10;
+            }
+    
+            & h3 {
+                @apply font-ui text-text text-lg font-semibold tracking-tight mt-8 mb-2;
+            }
+    
+            & p {
+                @apply text-text/75 text-[15px] leading-[1.75] tracking-[0.01em] mb-5;
+            }
+    
+            & strong {
+                @apply font-semibold text-text;
+            }
+    
+            & ul {
+                @apply list-disc pl-5 mb-6 space-y-2.5 text-text/75 text-[15px] leading-[1.75] marker:text-white/30;
+            }
+    
+            & ol {
+                @apply list-decimal pl-5 mb-6 space-y-2.5 text-text/75 text-[15px] leading-[1.75] marker:text-white/40 marker:font-medium;
+            }
+    
+            & blockquote {
+                @apply my-6 px-5 py-4 rounded-xl bg-black/40 border border-white/10 text-text/90 text-sm leading-relaxed;
+            }
+    
+            & blockquote p:last-child {
+                @apply mb-0;
+            }
+    
+            & a {
+                @apply text-text underline decoration-white/30 underline-offset-4 hover:decoration-white transition-colors;
+            }
+    
+            & hr {
+                @apply my-12 border-white/10;
+            }
+    
+            /* Markdown Tables */
+            & table {
+                @apply w-full my-8 text-left text-sm border-separate border-spacing-0 rounded-xl border border-white/10 bg-black/40 overflow-hidden block md:table overflow-x-auto;
+            }
+    
+            & thead {
+                @apply bg-white/5 text-text text-xs uppercase tracking-wider;
+            }
+    
+            & th {
+                @apply py-3.5 px-4 font-semibold border-b border-white/10;
+            }
+    
+            & td {
+                @apply py-3.5 px-4 text-text/75 leading-relaxed border-b border-white/5 align-top;
+            }
+    
+            & tbody tr:last-child td {
+                @apply border-b-0;
+            }
+    
+            & tbody tr {
+                @apply hover:bg-white/2 transition-colors;
+            }
+        }
+}
+
 @utility scrollbar {
     @apply no-scrollbar;
   /*scrollbar-width: thin;

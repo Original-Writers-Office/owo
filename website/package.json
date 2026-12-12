@@ -38,6 +38,8 @@
 	"dependencies": {
 		"@fontsource-variable/league-gothic": "^5.3.1",
 		"@fontsource-variable/plus-jakarta-sans": "^5.3.1",
-		"@fontsource/notable": "^5.3.1"
+		"@fontsource/notable": "^5.3.1",
+		"isomorphic-dompurify": "^4.10.0",
+		"marked": "^18.4.1"
 	}
 }

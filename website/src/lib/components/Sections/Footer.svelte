@@ -12,9 +12,10 @@
     <div class="grid grid-cols-4 my-5">
         <div class="px-2 flex flex-col">
             <h1 class="font-bold mb-1.75 opacity-70">Terms of Use</h1>
-            <a href="#" class="flex items-center gap-1 hover:opacity-100 opacity-70 w-fit" target="_blank" rel="noopener noreferrer"><Icon icon="material-symbols:rule" />Content Rules</a>
+            <a href="/terms-of-use/community-guidelines" class="flex items-center gap-1 hover:opacity-100 opacity-70 w-fit" target="_blank" rel="noopener noreferrer"><Icon icon="material-symbols:nature-people-rounded" />Community Guidelines</a>
+            <a href="/terms-of-use/content-rules" class="flex items-center gap-1 hover:opacity-100 opacity-70 w-fit" target="_blank" rel="noopener noreferrer"><Icon icon="material-symbols:rule" />Content Rules</a>
             <a href="#" class="flex items-center gap-1 hover:opacity-100 opacity-70 w-fit" target="_blank" rel="noopener noreferrer"><Icon icon="material-symbols:publish-sharp" />Publishing Guidelines</a>
-            <a href="#" class="flex items-center gap-1 hover:opacity-100 opacity-70 w-fit" target="_blank" rel="noopener noreferrer"><Icon icon="material-symbols:shield" />Privacy Policy</a>
+            <a href="/terms-of-use/privacy-policy" class="flex items-center gap-1 hover:opacity-100 opacity-70 w-fit" target="_blank" rel="noopener noreferrer"><Icon icon="material-symbols:shield" />Privacy Policy</a>
         </div>
         <div class="px-2 flex flex-col">
             <h1 class="font-bold mb-1.75 opacity-70">Features</h1>
