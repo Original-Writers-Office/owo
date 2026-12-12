@@ -3,6 +3,9 @@
     import CoverPlaceholder from "#lib/assets/images/placeholder/cover.avif"
     import Badge from "#lib/components/Widgets/Badge.svelte";
     import Tag from "#lib/components/Widgets/Tag.svelte";
+
+    // Modules
+    import { Application } from "#lib/modules/app.svelte.ts";
 </script>
 
 <main class="p-2 max-w-full min-w-0 min-h-0 contain-inline-size bg-white/2 rounded-md">
@@ -10,24 +13,25 @@
     <div class="flex">
         <h1 class="opacity-30 flex gap-1"><span class="text-ui"><Icon icon="material-symbols:camera"/></span>Showcase Reel</h1>
         <div class="flex ml-auto">
-            <button class="text-ui opacity-70 hover:opacity-100"><Icon icon="material-symbols:minimize-rounded"/></button>
-            <button class="text-ui opacity-70 hover:text-red-700"><Icon icon="material-symbols:close-rounded"/></button>
+            <button onclick={() => {if(Application.showShowcaseReel !== "MINIMIZE"){Application.setShowcaseReel("MINIMIZE")}else{Application.setShowcaseReel("SHOW")}}}  class="text-ui opacity-70 hover:opacity-100"><Icon icon="material-symbols:minimize-rounded"/></button>
+            <button onclick={() => Application.setShowcaseReel("HIDE")} class="text-ui opacity-70 hover:text-red-700"><Icon icon="material-symbols:close-rounded"/></button>
         </div>
     </div>
 
     <!-- Showcase -->
+    {#if Application.showShowcaseReel !== "MINIMIZE"}
         <div class="py-5 flex max-h-full gap-1 items-center justify-self-center px-2">
             <img class="w-40 md:w-60" src={CoverPlaceholder} alt="Cover Page">
             <div class="px-4 flex flex-col">
-
+                
                 <!-- INFO -->
                 <div class="flex flex-col">
                     <h1 class="text-3xl md:text-5xl w-full font-title max-w-55 line-clamp-2">Lord of Mysteries </h1>
                     <!-- Badges -->
                     <div class="flex flex-wrap gap-1 text-[12px]">
-                        <Badge theme="badge-sly" text="Completed" /> 
+                        <Badge theme="badge-sly" text="Completed" />
                     </div>
-
+                    
                     <!-- Truncated Summary -->
                     <div class="min-h-30 max-w-45 my-0.5 md:my-1">
                         <p class="line-clamp-8 text-[8px] md:text-[10px]">
@@ -45,14 +49,15 @@
                 </div>
             </div>
         </div>
-
-    <!-- Pagination -->
-    <div class="text-center opacity-30">
-        <button><Icon icon="material-symbols:circle-outline"/></button>
-        <button><Icon icon="material-symbols:circle"/></button>
-        <button><Icon icon="material-symbols:circle-outline"/></button>
-        <button><Icon icon="material-symbols:circle-outline"/></button>
-        <button><Icon icon="material-symbols:circle-outline"/></button>
-        <button><Icon icon="material-symbols:circle-outline"/></button>
-    </div>
+        
+        <!-- Pagination -->
+        <div class="text-center opacity-30">
+            <button><Icon icon="material-symbols:circle-outline"/></button>
+            <button><Icon icon="material-symbols:circle"/></button>
+            <button><Icon icon="material-symbols:circle-outline"/></button>
+            <button><Icon icon="material-symbols:circle-outline"/></button>
+            <button><Icon icon="material-symbols:circle-outline"/></button>
+            <button><Icon icon="material-symbols:circle-outline"/></button>
+        </div>
+    {/if}
 </main>
