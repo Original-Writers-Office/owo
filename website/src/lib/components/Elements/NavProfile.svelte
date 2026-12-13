@@ -37,7 +37,7 @@
         aria-expanded={open}
         onclick={() => (open = !open)}
     >
-        <img alt="Your Profile-Pic" class="w-12" src={ProfilePicPlaceholder} />
+        <img alt="Your Profile-Pic" class="w-12" src={(Application.user.image !== null ? Application.user.image : ProfilePicPlaceholder)} />
     </button>
 
     {#if open}
@@ -51,9 +51,9 @@
                 <div class="flex flex-col px-1.5">
                         {#if Application.sessionToken.length > 0}
                             <div class="pb-1.5 border-b border-white/15">
-                                <button role="menuitem" class="flex items-center gap-1.5 hover:bg-white/5 w-full cursor-pointer text-[12px] p-1 rounded-md opacity-70">
+                                <a href={`/user/${Application.user?.username}`} role="menuitem" class="flex items-center gap-1.5 hover:bg-white/5 w-full cursor-pointer text-[12px] p-1 rounded-md opacity-70">
                                     <Icon class="text-[13px]" icon="material-symbols:person"/> Profile
-                                </button>
+                                </a>
                             </div>
                             <div class="py-1.5 border-b border-white/15">
                                 <button role="menuitem" class="flex items-center gap-1.5 hover:bg-white/5 w-full cursor-pointer text-[12px] p-1 rounded-md opacity-70">

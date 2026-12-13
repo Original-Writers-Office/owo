@@ -7,6 +7,8 @@ class ApplicationState {
   setSessionToken(token: string): void {
     this.sessionToken = token;
   }
+
+  user = $state({})
   
   constructor() {
     this.showShowcaseReel = "HIDE";

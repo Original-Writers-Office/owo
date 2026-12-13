@@ -21,6 +21,7 @@
     $effect(() => {
       if (data.session){
         Application.setSessionToken(data.session?.token as string)
+        Application.user = data.user
       }
     })
 </script>

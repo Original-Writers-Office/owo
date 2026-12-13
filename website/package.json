@@ -36,8 +36,10 @@
 		"vite": "^8.3.8"
 	},
 	"dependencies": {
+		"@fontsource-variable/host-grotesk": "^5.3.1",
 		"@fontsource-variable/league-gothic": "^5.3.1",
 		"@fontsource-variable/plus-jakarta-sans": "^5.3.1",
+		"@fontsource/instrument-serif": "^5.3.1",
 		"@fontsource/notable": "^5.3.1",
 		"better-auth": "^1.7.30",
 		"dotenv": "^18.0.10",
