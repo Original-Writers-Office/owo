@@ -19,8 +19,3 @@ export function timeAgo(dateInput: number) {
   const years = Math.floor(days / 365);
   return `${years}y ago`;
 }
-
-// Usage examples:
-const threeHoursAgo = Date.now() - 3 * 60 * 60 * 1000;
-console.log(timeAgo(threeHoursAgo)); // "3h ago"
-console.log(timeAgo("2026-12-13T14:35:00Z")); // Works with ISO strings and Date objects

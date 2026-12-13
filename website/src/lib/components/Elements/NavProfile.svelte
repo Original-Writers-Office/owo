@@ -5,7 +5,6 @@
     import Icon from "@iconify/svelte"
     import ProfilePicPlaceholder from "#lib/assets/images/placeholder/profile.webp"
     import { authClient } from "#lib/modules/auth-client.ts"
-    import { goto } from "$app/navigation"
     
     let open = $state(false)
     let container: any
@@ -32,12 +31,16 @@
 
 <div bind:this={container} class="relative z-50">
     <button
-        class="cursor-pointer hover:bg-white/7 rounded-full overflow-hidden w-12 flex items-center"
+        class="cursor-pointer hover:bg-white/7 rounded-full overflow-hidden w-10 md:w-12 flex items-center"
         aria-haspopup="menu"
         aria-expanded={open}
         onclick={() => (open = !open)}
     >
-        <img alt="Your Profile-Pic" class="w-12" src={(Application.user.image !== null ? Application.user.image : ProfilePicPlaceholder)} />
+        {#if Application.user.image}
+            <img alt="Your Profile-Pic" class="md:w-12" src={Application.user.image} />
+        {:else}
+            <img alt="Your Profile-Pic" class="md:w-12" src={ProfilePicPlaceholder} />
+        {/if}
     </button>
 
     {#if open}
@@ -54,6 +57,9 @@
                                 <a href={`/user/${Application.user?.username}`} role="menuitem" class="flex items-center gap-1.5 hover:bg-white/5 w-full cursor-pointer text-[12px] p-1 rounded-md opacity-70">
                                     <Icon class="text-[13px]" icon="material-symbols:person"/> Profile
                                 </a>
+                                <button role="menuitem" class="flex md:hidden items-center gap-1.5 hover:bg-white/5 w-full cursor-pointer text-[12px] p-1 rounded-md opacity-70">
+                                    <Icon class="text-[13px]" icon="material-symbols:add"/> Create
+                                </button>
                             </div>
                             <div class="py-1.5 border-b border-white/15">
                                 <button role="menuitem" class="flex items-center gap-1.5 hover:bg-white/5 w-full cursor-pointer text-[12px] p-1 rounded-md opacity-70">
