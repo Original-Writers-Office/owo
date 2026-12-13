@@ -2,7 +2,9 @@
   import Icon from "@iconify/svelte";
   import { authClient } from "#lib/modules/auth-client.ts";
 
+  let loadingProvider = $state<"google" | "discord" | null>(null);
   async function providerAuth(provider: "google" | "discord", username: string) {
+    loadingProvider = provider;
     await authClient.signIn.social({ provider, callbackURL: "/" });
     await authClient.updateUser({
       username,
@@ -72,6 +74,7 @@
       await authClient.sendVerificationEmail({ email, callbackURL: "/" });
       setTimeout(() => (resendCooldown = false), 30_000);
   }
+
 </script>
 
 
@@ -149,14 +152,46 @@
 
     <h1 class="text-center text-[12px] opacity-70 my-2">Or Sign Up by Other Methods</h1>
     <div class="flex flex-col gap-1">
-        <button onclick={() => providerAuth("discord", username)} class="cursor-pointer flex items-center gap-2 justify-center px-3 py-1.5 text-center bg-white/5 hover:bg-white/30 rounded-md w-full opacity-70">
-            <Icon icon="akar-icons:discord-fill" />
-            Discord
-        </button>
-        <button onclick={() => providerAuth("google", username)} class="cursor-pointer flex items-center gap-2 justify-center px-3 py-1.5 text-center bg-white/5 hover:bg-white/30 rounded-md w-full opacity-70">
-            <Icon icon="akar-icons:google-fill" />
-            Google
-        </button>
+      <button
+        onclick={() => providerAuth("discord", username)}
+        disabled={loadingProvider !== null}
+        class="cursor-pointer flex min-h-8 items-center gap-2 justify-center px-3 py-1.5 text-center bg-white/5 hover:bg-white/30 rounded-md w-full opacity-70 disabled:cursor-not-allowed disabled:opacity-50"
+      >
+        {#if loadingProvider === "discord"}
+          {@render spinner()}
+        {:else}
+        <Icon icon="akar-icons:discord-fill" />
+          Discord
+        {/if}
+      </button>
+    
+      <button
+        onclick={() => providerAuth("google", username)}
+        disabled={loadingProvider !== null}
+        class="cursor-pointer flex min-h-8 items-center gap-2 justify-center px-3 py-1.5 text-center bg-white/5 hover:bg-white/30 rounded-md w-full opacity-70 disabled:cursor-not-allowed disabled:opacity-50"
+      >
+        {#if loadingProvider === "google"}
+          {@render spinner()}
+        {:else}
+        <Icon icon="akar-icons:google-fill" />
+          Google
+        {/if}
+      </button>
     </div>
+    
+    {#snippet spinner()}
+      <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+        <path d="M0 0h24v24H0z" fill="none" />
+        <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+          <path stroke-dasharray="18" d="M12 3c4.97 0 9 4.03 9 9">
+            <animate fill="freeze" attributeName="stroke-dashoffset" dur="0.3s" values="18;0" />
+            <animateTransform attributeName="transform" dur="1.5s" repeatCount="indefinite" type="rotate" values="0 12 12;360 12 12" />
+          </path>
+          <path stroke-dasharray="60" d="M12 3c4.97 0 9 4.03 9 9c0 4.97 -4.03 9 -9 9c-4.97 0 -9 -4.03 -9 -9c0 -4.97 4.03 -9 9 -9Z" opacity=".3">
+            <animate fill="freeze" attributeName="stroke-dashoffset" dur="1.2s" values="60;0" />
+          </path>
+        </g>
+      </svg>
+    {/snippet}
   </main>
 </div>

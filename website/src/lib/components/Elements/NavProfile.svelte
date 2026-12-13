@@ -4,7 +4,9 @@
     import { cubicOut } from "svelte/easing"
     import Icon from "@iconify/svelte"
     import ProfilePicPlaceholder from "#lib/assets/images/placeholder/profile.webp"
-
+    import { authClient } from "#lib/modules/auth-client.ts"
+    import { goto } from "$app/navigation"
+    
     let open = $state(false)
     let container: any
 
@@ -14,8 +16,15 @@
         }
     }
 
-    function handleKeydown(e: Event) {
+    function handleKeydown(e: KeyboardEvent) {
         if (e.key === "Escape") open = false
+    }
+
+    async function logOut() {
+      open = false
+      await authClient.signOut();
+      Application.setSessionToken("");
+      window.location.href = "/"
     }
 </script>
 
@@ -67,9 +76,9 @@
                                 <button role="menuitem" class="flex items-center gap-1.5 hover:bg-white/5 w-full cursor-pointer text-[12px] p-1 rounded-md opacity-70">
                                     <Icon class="text-[13px]" icon="material-symbols:settings"/> Settings
                                 </button>
-                            <a href="/logout" role="menuitem" class="flex items-center gap-1.5 hover:bg-red-500/70 w-full cursor-pointer text-[12px] p-1 rounded-md opacity-70">
-                                <Icon class="text-[13px]" icon="material-symbols:logout-rounded"/> Log Out
-                            </a>
+                                <button onclick={() => logOut()} role="menuitem" class="flex items-center gap-1.5 hover:bg-red-500/70 w-full cursor-pointer text-[12px] p-1 rounded-md opacity-70">
+                                    <Icon class="text-[13px]" icon="material-symbols:logout-rounded"/> Log Out
+                                </button>
                     </div>
                         {:else}
                             <a href="/login" role="menuitem" class="flex items-center gap-1.5 hover:bg-white/5 w-full cursor-pointer text-[12px] p-1 rounded-md opacity-70">
