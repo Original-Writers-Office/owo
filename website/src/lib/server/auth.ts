@@ -5,9 +5,10 @@ import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { db } from "./db/index"; // your drizzle instance
 import 'dotenv/config'
 import { getRequestEvent } from "$app/server";
+import { username } from "better-auth/plugins";
 
 export const auth = betterAuth({
-  plugins: [sveltekitCookies(getRequestEvent)],
+  plugins: [sveltekitCookies(getRequestEvent), username()],
     database: drizzleAdapter(db, {
         provider: "pg", // or "mysql", "sqlite"
     }),

@@ -1,7 +1,6 @@
 import { pgEnum, pgTable, serial, integer, boolean, index, text, uuid, varchar, timestamp, bigint } from 'drizzle-orm/pg-core';
 import { relations } from "drizzle-orm";
 
-
 export const user = pgTable("user", {
   id: text("id").primaryKey(),
   name: text("name").notNull(),
@@ -14,6 +13,8 @@ export const user = pgTable("user", {
     .$onUpdate(() => /* @__PURE__ */ new Date())
     .notNull(),
 
+  username: text("username").unique(),
+  displayUsername: text("display_username"),
   karma: bigint("karma", { mode: "number" }).default(0),
 });
 
