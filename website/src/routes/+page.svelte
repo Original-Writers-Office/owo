@@ -14,6 +14,15 @@
 
     // modules
     import { Application } from "#lib/modules/app.svelte.ts";
+
+    // data
+    import type { PageData } from "./$types";
+    let { data }: { data: PageData } = $props()
+    $effect(() => {
+      if (data.session){
+        Application.setSessionToken(data.session?.token as string)
+      }
+    })
 </script>
 
 <main class="flex-1 flex flex-col mx-auto gap-2 min-w-0">
@@ -42,7 +51,7 @@
     <section class="w-full min-h-20 min-w-0">
         <RecentlyAddedSection />
     </section>
-    
+
     <!-- Most Popular Section -->
     <section class="w-full min-h-20 min-w-0">
         <MostPopularSection />
@@ -53,7 +62,7 @@
         <HighestRatedSection />
     </section>
 
-    
+
     <!-- Recently Added Section -->
     <section class="w-full min-h-20 min-w-0">
         <MostBookmarkedSection />

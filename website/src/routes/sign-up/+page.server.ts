@@ -22,7 +22,6 @@ export const actions = {
       if (error instanceof APIError) {
         return fail(400, { username, email, error: error.message });
       }
-      console.log(error)
       throw error; // unexpected, let SvelteKit log it
     }
 

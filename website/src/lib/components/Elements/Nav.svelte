@@ -2,6 +2,7 @@
     import Search from "#lib/components/Widgets/Search.svelte";
     import Icon from "@iconify/svelte"
     import ProfileButton from "./NavProfile.svelte"
+
 </script>
 
 <main class="md:grid md:grid-cols-3 flex py-2 items-center justify-items-center">
@@ -21,20 +22,20 @@
     <div class="hidden md:flex w-full md:items-center">
         <main class="text-ui mx-auto flex items-center gap-1">
             <!-- CREATE -->
-            <button class="cursor-pointer hover:bg-white/7 rounded-full text-ui overflow-hidden p-2">
+            <button class="opacity-70 cursor-pointer hover:bg-white/7 rounded-full text-ui overflow-hidden p-2">
                 <Icon icon="material-symbols:add-rounded"/>
             </button>
-            
+
             <!-- FILTER -->
-            <button class="cursor-pointer hover:bg-white/7 rounded-full text-ui overflow-hidden p-2">
+            <button class="opacity-70 cursor-pointer hover:bg-white/7 rounded-full text-ui overflow-hidden p-2">
                 <Icon icon="material-symbols:filter-alt"/>
             </button>
 
             <!-- NOTIFICATION -->
-            <button class="cursor-pointer hover:bg-white/7 rounded-full text-ui overflow-hidden p-2">
+            <button class="opacity-70 cursor-pointer hover:bg-white/7 rounded-full text-ui overflow-hidden p-2">
                 <Icon icon="material-symbols:notifications-rounded"/>
             </button>
-            
+
             <ProfileButton />
         </main>
     </div>
