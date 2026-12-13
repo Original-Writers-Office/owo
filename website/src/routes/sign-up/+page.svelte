@@ -37,6 +37,9 @@
     }, 400);
   }
 
+  let emailSent = $state(false);
+  let resendCooldown = $state(false);
+  
   async function signUp(e: SubmitEvent) {
     e.preventDefault();
     error = "";
@@ -44,11 +47,6 @@
     if (passwordsMatch === false) {
           error = "Passwords don't match";
           return;
-    }
-    
-    if (password !== confirmPassword) {
-      error = "Passwords don't match";
-      return;
     }
     if (usernameAvailable === false) {
       error = "That username is taken";
@@ -66,10 +64,33 @@
     loading = false;
 
     if (err) error = err.message ?? "Something went wrong";
+    emailSent = true;
+  }
+  
+  async function resend() {
+      resendCooldown = true;
+      await authClient.sendVerificationEmail({ email, callbackURL: "/" });
+      setTimeout(() => (resendCooldown = false), 30_000);
   }
 </script>
 
+
 <div class="flex flex-col mx-auto">
+    {#if emailSent}
+    <div class="flex flex-col gap-3 mt-5 text-center min-w-0 ">
+      <h2 class="font-title text-3xl">Check your email</h2>
+      <p class="opacity-70 text-sm w-50 min-w-0">
+        We sent a verification link to <strong>{email}</strong>. Click it to finish creating your account.
+      </p>
+      <button
+        onclick={resend}
+        disabled={resendCooldown}
+        class="cursor-pointer px-3 py-1.5 bg-white/5 hover:bg-white/30 rounded-md opacity-70 disabled:opacity-30"
+      >
+        {resendCooldown ? "Sent, check your inbox" : "Resend email"}
+      </button>
+    </div>
+    {/if}
   <div class="flex flex-col my-15">
     <p class="text-[12px]">Original Writers' Office</p>
     <h1 class="font-title text-5xl">Create Account</h1>
