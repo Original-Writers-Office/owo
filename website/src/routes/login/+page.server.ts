@@ -1,24 +1,32 @@
-import { authClient } from "#lib/server/auth-client.ts";
+import {auth} from '#lib/server/auth.ts'
+import { redirect } from '@sveltejs/kit';
 
-import type { Actions } from "./$types";
 export const actions = {
-  default: async ({request, cookies}) => {
+  default: async ({request, url}) => {
     const data = await request.formData();
     const usernameOrEmail = data.get("usernameOrEmail")?.toString().trim();
     const password = data.get("password")?.toString().trim()
-
-    handleLogin(usernameOrEmail as string, password as string)
+    
+    const headers = new Headers(request.headers);
+    if (!headers.get('origin') || headers.get('origin') === 'null') {
+      headers.set('origin', url.origin);
+    }
+    
+    await handleLogin(usernameOrEmail as string, password as string, request.headers);
   }
 }
 
-async function handleLogin(email: string, password: string) {
-  const { data, error } = await authClient.signIn.email({
-    email,
-    password,
-    callbackURL: "/"
-  }, {
-    onError: (ctx) => {
-      alert(ctx.error.message);
-    }
-  })
+async function handleLogin(email: string, password: string, headers: Headers) {
+  try {
+    await auth.api.signInEmail({
+      body: {
+        email,
+        password,
+      }, headers: headers
+    })
+
+  } catch (error) {
+    console.log(error)
+  }
+    redirect(303, "/")
 }
