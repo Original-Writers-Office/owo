@@ -5,7 +5,7 @@
 
 </script>
 
-<main class="md:grid md:grid-cols-3 min-w-0 flex py-2 items-center justify-items-center">
+<main class="md:grid md:grid-cols-3 min-w-0 max-w-full flex py-2 items-center justify-items-center">
     <div class="hidden md:flex w-full text-center text-xl">
         <a href="/" class="hover:opacity-100 mx-auto opacity-70">Original Writers Office</a>
     </div>

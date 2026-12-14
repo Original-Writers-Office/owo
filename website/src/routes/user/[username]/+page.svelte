@@ -26,9 +26,7 @@
       loadedData = true
     })
 </script>
-
-<main class="flex flex-col mx-auto py-5 gap-2">
-
+<main class="flex-1 flex flex-col w-full min-w-0 max-w-full mx-auto py-5 gap-2">
     <!-- USER INFO -->
     <div class="flex items-center gap-4 min-w-0 md:my-5 mx-auto">
         <img alt="profile-pic" class="w-30 h-30 rounded-full" src={(queryUserData.image !== null ? queryUserData.image : ProfilePicPlaceholder)} />
@@ -70,7 +68,7 @@
     </div>
 
     {#if loadedData}
-        <div class="min-w-0">
+        <div class="flex flex-col w-0 min-w-full max-w-full rounded-md overflow-hidden">
             {#if displayToggle === "AUTHORED"}
                 <Authored data={data} isViewingSelf={isViewingSelf} />
                 {:else if displayToggle === "BOOKMARKS"}
