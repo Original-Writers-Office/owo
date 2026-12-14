@@ -1,7 +1,9 @@
 <script>
     import Icon from '@iconify/svelte'
     import DetailedPill from '#lib/components/Widgets/Content/DetailedPill.svelte';
+    import { Application } from '#lib/modules/app.svelte.ts';
 
+    let { data, isViewingSelf = false } = $props();
     let selectAll = $state(false);
 </script>
 
@@ -24,24 +26,28 @@
             <input class="px-4.5 py-2.5 w-full" placeholder="Search">
         </div>
 
-        <div class="flex items-center opacity-70 px-2.5 cursor-pointer hover:bg-white/15 rounded-full overflow-hidden">
-            <div class="text-[20px] md:text-ui">
-                <Icon icon="material-symbols:add" />
+        {#if isViewingSelf}
+            <div class="flex items-center opacity-70 px-2.5 cursor-pointer hover:bg-white/15 rounded-full overflow-hidden">
+                <div class="text-[20px] md:text-ui">
+                    <Icon icon="material-symbols:add" />
+                </div>
+                <h1 class="hidden md:flex">Create</h1>
             </div>
-            <h1 class="hidden md:flex">Create</h1>
-        </div>
-
+        {/if}
+        
         <div class="flex items-center opacity-70 px-2.5 cursor-pointer hover:bg-white/15 rounded-full overflow-hidden">
             <div class="text-[20px] md:text-ui">
                 <Icon icon="material-symbols:filter-alt" />
             </div>
         </div>
 
-        <div class="flex items-center opacity-70 px-2.5 cursor-pointer hover:bg-white/15 rounded-full overflow-hidden">
-            <div class="text-[20px] md:text-ui">
-                <Icon icon="material-symbols:settings" />
+        {#if isViewingSelf}
+            <div class="flex items-center opacity-70 px-2.5 cursor-pointer hover:bg-white/15 rounded-full overflow-hidden">
+                <div class="text-[20px] md:text-ui">
+                    <Icon icon="material-symbols:settings" />
+                </div>
             </div>
-        </div>
+        {/if}
     </div>
 
     <div class="flex flex-col gap-1 w-full min-w-0 p-1 rounded-md">

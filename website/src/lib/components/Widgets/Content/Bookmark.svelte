@@ -13,7 +13,7 @@
 </script>
 
 <div
-    class="grid grid-cols-[auto_minmax(0,1fr)] md:bookmark-cols items-center
+    class="grid grid-cols-[auto_minmax(0,1fr)] {isSelected ? 'outline-1 outline-red-900/50' :'outline-none outline-red-900/50'} md:bookmark-cols items-center
            gap-x-3 md:gap-x-4 gap-y-3 min-w-0 px-3 py-3 md:py-2.5
            bg-black border border-white/10 rounded-xl
            transition-colors hover:border-white/25"

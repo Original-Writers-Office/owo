@@ -1,5 +1,8 @@
 <script>
     import Bookmark from '#lib/components/Widgets/Content/Bookmark.svelte';
+    let { isViewingSelf = false } = $props();
+
+    let selectAll = $state(false)
 </script>
 
 <main class="flex flex-col mx-auto w-full min-w-0">
@@ -11,6 +14,7 @@
                     text-xs font-semibold uppercase tracking-wider text-text/50">
             <div class="flex justify-center">
                 <input
+                    bind:checked={selectAll}
                     type="checkbox"
                     aria-label="Select all"
                     class="appearance-none size-5 rounded-full bg-black border border-white/20
@@ -27,7 +31,7 @@
             <span>Status</span>
         </div>
 
-        <Bookmark />
-        <Bookmark />
+        <Bookmark selected={selectAll} />
+        <Bookmark selected={selectAll} />
     </div>
 </main>
