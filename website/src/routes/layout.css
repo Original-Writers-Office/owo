@@ -130,6 +130,9 @@
         }
 }
 
+@utility bookmark-cols {
+    grid-template-columns: 2.5rem minmax(0, 2fr) minmax(0, 1.5fr) 6.5rem 5.5rem 9.5rem;
+}
 @utility scrollbar {
     @apply no-scrollbar;
   /*scrollbar-width: thin;
