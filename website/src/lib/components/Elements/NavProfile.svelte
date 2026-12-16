@@ -7,7 +7,7 @@
     import { authClient } from "#lib/modules/auth-client.ts"
     
     let open = $state(false)
-    let container: any
+    let container: HTMLDivElement
 
     function handleWindowClick(e: Event) {
         if (open && container && !container.contains(e.target)) {
@@ -29,22 +29,27 @@
 
 <svelte:window onclick={handleWindowClick} onkeydown={handleKeydown} />
 
-<div bind:this={container} class="relative z-50">
+<div 
+    bind:this={container} 
+    class="relative z-50"
+    role="presentation"
+    onmouseenter={() => (open = true)}
+    onmouseleave={() => (open = false)}>
     <button
         class="cursor-pointer hover:bg-white/7 rounded-full overflow-hidden w-10 md:w-12 flex items-center"
         aria-haspopup="menu"
         aria-expanded={open}
-        onclick={() => (open = !open)}
+        onclick={() => (open = true)}
     >
         {#if Application.user.image}
-            <img alt="Your Profile-Pic" class="md:w-12" src={Application.user.image} />
+            <img alt="Your Profile-Pic" class="pointer-events-none md:w-12" src={Application.user.image} />
         {:else}
-            <img alt="Your Profile-Pic" class="md:w-12" src={ProfilePicPlaceholder} />
+            <img alt="Your Profile-Pic" class="pointer-events-none md:w-12" src={ProfilePicPlaceholder} />
         {/if}
     </button>
 
     {#if open}
-        <div class="absolute top-14 right-0 ">
+        <div class="absolute pt-2 right-0 ">
             <div
                 role="menu"
                 transition:scale={{ duration: 150, start: 0.9, easing: cubicOut }}
