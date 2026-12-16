@@ -5,6 +5,7 @@
     import Icon from "@iconify/svelte"
     import ProfilePicPlaceholder from "#lib/assets/images/placeholder/profile.webp"
     import { authClient } from "#lib/modules/auth-client.ts"
+    import { GlobalIconography } from "#lib/modules/app.svelte.ts"
     
     let open = $state(false)
     let container: HTMLDivElement
@@ -39,7 +40,7 @@
         class="cursor-pointer hover:bg-white/7 rounded-full overflow-hidden w-10 md:w-12 flex items-center"
         aria-haspopup="menu"
         aria-expanded={open}
-        onclick={() => (open = true)}
+        onclick={() => (open = !open)}
     >
         {#if Application.user.image}
             <img alt="Your Profile-Pic" class="pointer-events-none md:w-12" src={Application.user.image} />
@@ -54,48 +55,66 @@
                 role="menu"
                 transition:scale={{ duration: 150, start: 0.9, easing: cubicOut }}
                 class="flex flex-col gap-1
-                       bg-neutral-900 p-2 rounded-md shadow-lg text-start w-40"
+                       bg-neutral-800 p-2 rounded-md shadow-lg text-start w-45"
             >
+                <div
+                    aria-hidden="true"
+                    class="absolute top-1 right-3.5 md:right-4.75 size-2.5 rotate-45 bg-neutral-800"
+                ></div>
                 <div class="flex flex-col px-1.5">
                         {#if Application.sessionToken.length > 0}
                             <div class="pb-1.5 border-b border-white/15">
-                                <a href={`/user/${Application.user?.username}`} role="menuitem" class="flex items-center gap-1.5 hover:bg-white/5 w-full cursor-pointer text-[12px] p-1 rounded-md opacity-70">
-                                    <Icon class="text-[13px]" icon="material-symbols:person"/> Profile
+                                <a href={`/user/${Application.user?.username}`} role="menuitem" class="flex items-center gap-1.5 hover:opacity-100 w-full cursor-pointer text-[12px] py-1.5 px-2 rounded-md opacity-70">
+                                    <Icon class="text-[13px]" icon={GlobalIconography['Profile']} /> Profile
                                 </a>
-                                <button role="menuitem" class="flex md:hidden items-center gap-1.5 hover:bg-white/5 w-full cursor-pointer text-[12px] p-1 rounded-md opacity-70">
-                                    <Icon class="text-[13px]" icon="material-symbols:add"/> Create
+                                <button role="menuitem" class="flex md:hidden items-center gap-1.5 hover:opacity-100 w-full cursor-pointer text-[12px] py-1.5 px-2 rounded-md opacity-70">
+                                    <Icon class="text-[13px]" icon={GlobalIconography['Create']} /> Create
                                 </button>
                             </div>
                             <div class="py-1.5 border-b border-white/15">
-                                <button role="menuitem" class="flex items-center gap-1.5 hover:bg-white/5 w-full cursor-pointer text-[12px] p-1 rounded-md opacity-70">
-                                    <Icon class="text-[13px]" icon="material-symbols:book-2-rounded"/> Your Novels
+                                <button role="menuitem" class="flex items-center gap-1.5 hover:opacity-100 w-full cursor-pointer text-[12px] py-1.5 px-2 rounded-md opacity-70">
+                                    <Icon class="text-[13px]" icon={GlobalIconography['Your Novels']} /> Your Novels
                                 </button>
-                                <button role="menuitem" class="flex items-center gap-1.5 hover:bg-white/5 w-full cursor-pointer text-[12px] p-1 rounded-md opacity-70">
-                                    <Icon class="text-[13px]" icon="material-symbols:dashboard"/> Dashboard
+                                <button role="menuitem" class="flex items-center gap-1.5 hover:opacity-100 w-full cursor-pointer text-[12px] py-1.5 px-2 rounded-md opacity-70">
+                                    <Icon class="text-[13px]" icon={GlobalIconography['Dashboard']} /> Dashboard
                                 </button>
-                                <button role="menuitem" class="flex items-center gap-1.5 hover:bg-white/5 w-full cursor-pointer text-[12px] p-1 rounded-md opacity-70">
-                                    <Icon class="text-[13px]" icon="material-symbols:analytics"/> Analytics
+                                <button role="menuitem" class="flex items-center gap-1.5 hover:opacity-100 w-full cursor-pointer text-[12px] py-1.5 px-2 rounded-md opacity-70">
+                                    <Icon class="text-[13px]" icon={GlobalIconography['Analytics']} /> Analytics
+                                </button>
+                            </div>
+                            <div class="py-1.5 border-b border-white/15">
+                                <button role="menuitem" class="flex items-center gap-1.5 hover:opacity-100 w-full cursor-pointer text-[12px] py-1.5 px-2 rounded-md opacity-70">
+                                    <Icon class="text-[13px]" icon="material-symbols:bookmark"/> Bookmarks
+                                </button>
+                                <button role="menuitem" class="flex items-center gap-1.5 hover:opacity-100 w-full cursor-pointer text-[12px] py-1.5 px-2 rounded-md opacity-70">
+                                    <Icon class="text-[13px]" icon="material-symbols:temp-preferences-eco"/> Site Preferences
+                                </button>
+                                <button role="menuitem" class="flex items-center gap-1.5 hover:opacity-100 w-full cursor-pointer text-[12px] py-1.5 px-2 rounded-md opacity-70">
+                                    <Icon class="text-[13px]" icon="material-symbols:settings"/> Settings
+                                </button>
+                                <button onclick={() => logOut()} role="menuitem" class="flex items-center gap-1.5 hover:text-red-500 w-full cursor-pointer text-[12px] py-1.5 px-2 rounded-md opacity-70">
+                                    <Icon class="text-[13px]" icon="material-symbols:logout-rounded"/> Log Out
                                 </button>
                             </div>
                             <div class="pt-1.5 border-white/15">
-                                <button role="menuitem" class="flex items-center gap-1.5 hover:bg-white/5 w-full cursor-pointer text-[12px] p-1 rounded-md opacity-70">
-                                    <Icon class="text-[13px]" icon="material-symbols:bookmark"/> Bookmarks
+                                <a href="/terms-of-use/community-guidelines" role="menuitem" class="flex items-center gap-1.5 hover:opacity-100 w-full cursor-pointer text-[12px] py-1.5 px-2 rounded-md opacity-70">
+                                    <Icon class="text-[13px]" icon={GlobalIconography['Community Guidelines']} /> Community Guide
+                                </a>
+                                <a href="/terms-of-use/community-guidelines" role="menuitem" class="flex items-center gap-1.5 hover:opacity-100 w-full cursor-pointer text-[12px] py-1.5 px-2 rounded-md opacity-70">
+                                    <Icon class="text-[13px]" icon={GlobalIconography['Publishing Guidelines']} /> Publish Guidelines
+                                </a>
+                                <button role="menuitem" class="flex items-center gap-1.5 hover:opacity-100 w-full cursor-pointer text-[12px] py-1.5 px-2 rounded-md opacity-70">
+                                    <Icon class="text-[13px]" icon={GlobalIconography['Content Rules']}/> Content Rules
                                 </button>
-                                <button role="menuitem" class="flex items-center gap-1.5 hover:bg-white/5 w-full cursor-pointer text-[12px] p-1 rounded-md opacity-70">
-                                    <Icon class="text-[13px]" icon="material-symbols:temp-preferences-eco"/> Site Preferences
-                                </button>
-                                <button role="menuitem" class="flex items-center gap-1.5 hover:bg-white/5 w-full cursor-pointer text-[12px] p-1 rounded-md opacity-70">
-                                    <Icon class="text-[13px]" icon="material-symbols:settings"/> Settings
-                                </button>
-                                <button onclick={() => logOut()} role="menuitem" class="flex items-center gap-1.5 hover:bg-red-500/70 w-full cursor-pointer text-[12px] p-1 rounded-md opacity-70">
-                                    <Icon class="text-[13px]" icon="material-symbols:logout-rounded"/> Log Out
-                                </button>
-                    </div>
+                                <a href="/terms-of-use/privacy-policy" role="menuitem" class="flex items-center gap-1.5 hover:opacity-100 w-full cursor-pointer text-[12px] py-1.5 px-2 rounded-md opacity-70">
+                                    <Icon class="text-[13px]" icon={GlobalIconography['Privacy Policy']} /> Privacy Policy
+                                </a>
+                            </div>
                         {:else}
-                            <a href="/login" role="menuitem" class="flex items-center gap-1.5 hover:bg-white/5 w-full cursor-pointer text-[12px] p-1 rounded-md opacity-70">
+                            <a href="/login" role="menuitem" class="flex items-center gap-1.5 hover:opacity-100 w-full cursor-pointer text-[12px] py-1.5 px-2 rounded-md opacity-70">
                                 <Icon class="text-[13px]" icon="material-symbols:login"/> Login
                             </a>
-                            <a href="/sign-up" role="menuitem" class="flex items-center gap-1.5 hover:bg-white/5 w-full cursor-pointer text-[12px] p-1 rounded-md opacity-70">
+                            <a href="/sign-up" role="menuitem" class="flex items-center gap-1.5 hover:opacity-100 w-full cursor-pointer text-[12px] py-1.5 px-2 rounded-md opacity-70">
                                 <Icon class="text-[13px]" icon="material-symbols:person-add-rounded"/> Create Account
                             </a>
                         {/if}
