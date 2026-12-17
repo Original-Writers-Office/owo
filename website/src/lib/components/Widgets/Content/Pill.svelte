@@ -5,7 +5,7 @@
 </script>
 
 <div class="relative">
-    <main class="group cursor-pointer flex flex-row items-center bg-white/2 hover:bg-white/10 border border-white/10 rounded-md overflow-hidden">
+    <main class=" cursor-pointer flex flex-row items-center bg-white/2 hover:bg-white/10 border border-white/10 rounded-md overflow-hidden">
         <img alt="cover-art" src={CoverPlaceholder} class=" m-1 rounded-md w-7 md:w-9 overflow-hidden">
         <h1 class="opacity-70 truncate px-2 md:text-sm text-[10px]">Lord of the Mysteries</h1>
     </main>
