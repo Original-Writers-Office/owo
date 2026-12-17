@@ -11,7 +11,7 @@
     <div
         class="group flex flex-row items-center w-full min-w-0 overflow-hidden cursor-pointer
                rounded-md border border-white/10 bg-white/2 hover:bg-white/5 transition-colors
-               {isSelected ? 'outline outline-1 outline-red-600/30' : 'outline-none'}"
+               {isSelected ? 'outline-1 outline-red-600/30' : 'outline-1 outline-transparent'}"
     >
         <div class="flex items-center justify-center px-3 shrink-0">
             <input

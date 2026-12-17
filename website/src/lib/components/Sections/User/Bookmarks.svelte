@@ -5,7 +5,7 @@
     let selectAll = $state(false)
 </script>
 
-<main class="flex flex-col mx-auto w-full min-w-0">
+<main class="flex flex-col mx-auto w-full md:max-w-200 min-w-0">
     <div class="flex flex-col gap-1 min-w-0">
 
         <!-- HEADER (desktop only) -->

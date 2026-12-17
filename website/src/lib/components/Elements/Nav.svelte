@@ -5,6 +5,7 @@
 
     // import knovel icon/logo
     import KnovelWordmark from "#lib/assets/images/knovel/logo.svg"
+    import KnovelEye from "#lib/assets/images/knovel/eye.svg"
 </script>
 
 <main class="md:grid md:grid-cols-3 min-w-0 max-w-full flex py-2 items-center justify-items-center">
@@ -12,9 +13,9 @@
         <a href="/" class="hover:opacity-100 mx-auto opacity-70"><img alt="Knovel" src={KnovelWordmark} class="w-30"></a>
     </div>
 
-    <div class="ml-auto md:hidden flex items-center px-1">
-        <a href="/" class="text-ui opacity-70 p-3 bg-black rounded-md">
-            <Icon icon="material-symbols:house-rounded" />
+    <div class="ml-auto md:hidden flex items-center px-1 min-w-0">
+        <a href="/" class="text-ui opacity-70 p-3 bg-black rounded-md min-w-0">
+            <img class="aspect-square w-11" alt="Knovel" src={KnovelEye}>
         </a>
     </div>
 

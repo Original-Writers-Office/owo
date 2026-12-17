@@ -7,8 +7,8 @@
     let selectAll = $state(false);
 </script>
 
-<main class="flex mx-auto max-w-full flex-col rounded-md overflow-hidden min-w-0">
-    <div class="flex gap-1 max-w-full min-w-0 py-2 px-1 md:px-1 rounded-full">
+<main class="flex mx-auto w-full md:max-w-200 flex-col rounded-md overflow-hidden">
+    <div class="flex gap-1 w-full py-2 px-1 md:px-1 rounded-full">
 
         <div class="flex items-center px-3 relative justify-center">
             <input
@@ -50,7 +50,7 @@
         {/if}
     </div>
 
-    <div class="flex flex-col gap-1 w-full min-w-0 p-1 rounded-md">
+    <div class="flex flex-col gap-1 w-full p-1 rounded-md">
         <DetailedPill selected={selectAll} />
         <DetailedPill selected={selectAll} />
         <DetailedPill selected={selectAll} />

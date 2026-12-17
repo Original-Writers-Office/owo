@@ -14,6 +14,8 @@
         <ContentPillWidget badge={badge} />
         <ContentPillWidget badge={badge} />
         <ContentPillWidget badge={badge} />
+
+        <!-- TRUNCATE FOR SMALLER SCREENS -->
         <ContentPillWidget badge={badge} />
         <ContentPillWidget badge={badge} />
     </div>
