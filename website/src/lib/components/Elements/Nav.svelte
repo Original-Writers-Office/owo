@@ -3,11 +3,13 @@
     import Icon from "@iconify/svelte"
     import ProfileButton from "./NavProfile.svelte"
 
+    // import knovel icon/logo
+    import KnovelWordmark from "#lib/assets/images/knovel/logo.svg"
 </script>
 
 <main class="md:grid md:grid-cols-3 min-w-0 max-w-full flex py-2 items-center justify-items-center">
     <div class="hidden md:flex w-full text-center text-xl">
-        <a href="/" class="hover:opacity-100 mx-auto opacity-70">Original Writers Office</a>
+        <a href="/" class="hover:opacity-100 mx-auto opacity-70"><img alt="Knovel" src={KnovelWordmark} class="w-30"></a>
     </div>
 
     <div class="ml-auto md:hidden flex items-center px-1">

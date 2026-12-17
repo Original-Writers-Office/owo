@@ -5,10 +5,11 @@
       'Discord': "https://discord.gg/X2DrBYPzwh",
       'Github': "https://github.com/Original-Writers-Office/owo"
     }
+    import KnovelWordmark from '#lib/assets/images/knovel/logo.svg'
 </script>
 
 <main class="p-2 bg-white/3 mb-5 min-w-0 contain-inline-size rounded-md border border-white/4 flex flex-col">
-    <h1 class="text-2xl px-2 opacity-70">Original Writers' Office</h1>
+    <h1 class="text-2xl px-2 opacity-70"><img alt="Knovel" src={KnovelWordmark} class="w-30"></h1>
     <div class="md:grid md:grid-cols-3 md:grid-rows-1 flex flex-col my-5 gap-5">
         <div class="md:text-[16px] px-2 flex flex-col ">
             <h1 class="font-bold mb-1.75 opacity-70">Terms of Use</h1>
@@ -32,5 +33,5 @@
         
     </div>
 
-    <p class="px-2 opacity-50">Original Writers' Office 2027. All Rights Reserved.</p>
+    <p class="px-2 opacity-50">Copyright KNOVEL 2027. All Rights Reserved.</p>
 </main>
