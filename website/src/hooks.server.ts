@@ -1,18 +1,35 @@
 import { auth } from "#lib/server/auth.ts";
 import { svelteKitHandler } from "better-auth/svelte-kit";
 import { building } from "$app/env";
-import { redirect } from "@sveltejs/kit";
+import { redirect, type RequestEvent } from "@sveltejs/kit";
 
-const STATUS: number = 0;
+enum STATUS_CODE {
+  HEALTHY = 0,
+  MAINTENANCE,
+  SERVERS_DOWN,
+  WORK_IN_PROGRESS
+}
+const STATUS: number = STATUS_CODE.HEALTHY;
+
+function redirectForce(event: RequestEvent, path: string) {
+  if (!event.url.pathname.startsWith(`/status${path}`)) {
+    redirect(307, `/status${path}`);
+  }
+}
 
 export async function handle({ event, resolve }) {
   
   if (STATUS > 0) {
     switch (STATUS) {
       case 1:
-        if (!event.url.pathname.startsWith('/status/maintenance')) {
-          redirect(307, "/status/maintenance");
-        }
+        redirectForce(event, "/maintenance")
+        break
+      case 2:
+        redirectForce(event, "/servers-down")
+        break
+      case 3:
+        redirectForce(event, "/work-in-progress")
+        break
     }
   }
   
