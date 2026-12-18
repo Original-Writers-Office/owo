@@ -1,8 +1,6 @@
 <script>
     import Icon from '@iconify/svelte'
     import DetailedPill from '#lib/components/Widgets/Content/DetailedPill.svelte';
-    import { Application } from '#lib/modules/app.svelte.ts';
-
     let { data, isViewingSelf = false } = $props();
     let selectAll = $state(false);
 </script>

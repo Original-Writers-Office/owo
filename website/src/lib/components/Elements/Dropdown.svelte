@@ -1,16 +1,17 @@
 <script lang="ts">
-    import { Application } from "#lib/modules/app.svelte.ts"
     import { scale } from "svelte/transition"
     import { cubicOut } from "svelte/easing"
     import Icon from "@iconify/svelte"
+    import { getApplication } from "#lib/modules/app.svelte.ts";
 
+    const app = getApplication()
     let { sections = [], children } = $props()
     
     let open = $state(false)
     let container: HTMLDivElement
 
     function handleWindowClick(e: Event) {
-        if (open && container && !container.contains(e.target)) {
+        if (open && container && !container.contains(e.target as Node)) {
             open = false
         }
     }

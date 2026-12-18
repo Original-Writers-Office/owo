@@ -3,37 +3,34 @@
     import { timeAgo } from "#lib/modules/functions.ts"
     import type { PageData } from './$types';
     import Icon from "@iconify/svelte"
+    import { getApplication } from "#lib/modules/app.svelte.ts";
+    import { page } from "$app/state";
+    const app = getApplication()
 
     // Sections
     import Authored from "#lib/components/Sections/User/Authored.svelte";
     import Bookmarks from "#lib/components/Sections/User/Bookmarks.svelte";
     import Comments from "#lib/components/Sections/User/Comments.svelte";
     import Reviews from "#lib/components/Sections/User/Reviews.svelte";
-    import { Application } from "#lib/modules/app.svelte.ts";
-    import { onMount } from "svelte";
 
     let displayToggle: "AUTHORED" | "BOOKMARKS" | "REVIEWS" | "COMMENTS" | null = $state("AUTHORED")
     function setDisplay(display: "AUTHORED" | "BOOKMARKS" | "REVIEWS" | "COMMENTS" | null) {
       displayToggle = display;
     }
 
-    let { data }: { data: PageData} = $props();
-    let isViewingSelf = $derived(data.queryUserData !== null && data.queryUserData[0].username === data.user.username)
-    let queryUserData = $derived((data.queryUserData !== null) ? data.queryUserData[0] : {})
-    let loadedData = $state(false)
-    onMount(() => {
-      Application.user = data.user
-      loadedData = true
-    })
+    let { data }: { data: PageData } = $props();
+    let isViewingSelf = $derived(data.queryUserData.username === data.user.username)
+    let queryUserData = $derived(data.queryUserData)
+    
 </script>
 <main class="flex-1 flex flex-col w-full min-w-0 max-w-full mx-auto py-5 gap-2">
     <!-- USER INFO -->
     <div class="flex items-center gap-4 min-w-0 md:my-5 mx-auto">
         <img alt="profile-pic" class="w-30 h-30 rounded-full" src={(queryUserData.image !== null ? queryUserData.image : ProfilePicPlaceholder)} />
         <div class="min-w-0">
-            <h1 class="p-2">@{data.params?.username}</h1>
+            <h1 class="p-2">@{page.params?.username}</h1>
             <div class="opacity-30 px-2">
-                Joined {timeAgo(queryUserData.createdAt)}
+                Joined {timeAgo(queryUserData.createdAt.getTime())}
             </div>
             <div class="opacity-30 p-2">
                 {queryUserData.karma} Karma
@@ -67,17 +64,15 @@
         {/if}
     </div>
 
-    {#if loadedData}
-        <div class="flex flex-col w-0 min-w-full max-w-full rounded-md overflow-hidden">
-            {#if displayToggle === "AUTHORED"}
-                <Authored data={data} isViewingSelf={isViewingSelf} />
-                {:else if displayToggle === "BOOKMARKS"}
-                <Bookmarks isViewingSelf={isViewingSelf} />
-                {:else if displayToggle === "COMMENTS"}
-                <Comments isViewingSelf={isViewingSelf} />
-                {:else if displayToggle === "REVIEWS"}
-                <Reviews isViewingSelf={isViewingSelf} />
-                {/if}
-        </div>
-    {/if }
+    <div class="flex flex-col w-0 min-w-full max-w-full rounded-md overflow-hidden">
+        {#if displayToggle === "AUTHORED"}
+            <Authored data={data} isViewingSelf={isViewingSelf} />
+            {:else if displayToggle === "BOOKMARKS"}
+            <Bookmarks isViewingSelf={isViewingSelf} />
+            {:else if displayToggle === "COMMENTS"}
+            <Comments isViewingSelf={isViewingSelf} />
+            {:else if displayToggle === "REVIEWS"}
+            <Reviews isViewingSelf={isViewingSelf} />
+            {/if}
+    </div>
 </main>

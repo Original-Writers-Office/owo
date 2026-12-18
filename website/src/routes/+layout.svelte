@@ -4,12 +4,22 @@
 	import type { LayoutProps } from './$types';
 
 	import Footer from "#lib/components/Sections/Footer.svelte"
-	let { children }: LayoutProps = $props();
+
+	import type { LayoutData } from "./$types"
+	import type { Snippet } from "svelte"
+	let { data, children }: { data: LayoutData, children: Snippet } = $props();
+	import { ApplicationState, setApplication } from '#lib/modules/app.svelte.ts';
+	const app = new ApplicationState(data.user)
+	setApplication(app)
+	
+	$effect.pre(() => {
+		app.user = data.user
+	})
 </script>
 
 <svelte:head>
 	<link rel="icon" href={favicon} />
-	<title>Original Writers' Office - Read and Write Webnovels for Free!</title>
+	<title>knovel - Read and Write Webnovels for Free!</title>
 </svelte:head>
 
 <main class="page">

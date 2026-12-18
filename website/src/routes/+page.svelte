@@ -12,15 +12,15 @@
     import ShowcaseReelSection from "#lib/components/Sections/Home/ShowcaseReel.svelte";
 
     // modules
-    import { Application } from "#lib/modules/app.svelte.ts";
-
+    import { getApplication } from "#lib/modules/app.svelte.ts";
+    const app = getApplication()
     // data
     import type { PageData } from "./$types";
     let { data }: { data: PageData } = $props()
     $effect(() => {
       if (data.session){
-        Application.setSessionToken(data.session?.token as string)
-        Application.user = data.user
+        app.setSessionToken(data.session?.token as string)
+        app.user = data.user
       }
     })
 </script>
@@ -31,7 +31,7 @@
     <Nav />
 
     <!-- Showcase Section? -->
-    {#if Application.showShowcaseReel !== "HIDE"}
+    {#if app.showShowcaseReel !== "HIDE"}
     <section class="w-full min-h-20 min-w-0">
         <ShowcaseReelSection />
     </section>

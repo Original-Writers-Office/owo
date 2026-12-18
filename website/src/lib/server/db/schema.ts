@@ -17,6 +17,7 @@ export const user = pgTable("user", {
   displayUsername: text("display_username"),
   karma: bigint("karma", { mode: "number" }).default(0),
 });
+export type User = typeof user.$inferInsert
 
 export const session = pgTable(
   "session",

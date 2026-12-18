@@ -35,7 +35,7 @@
             <h1 class="font-bold mb-1.75 opacity-70">Contact Us</h1>
             <a href={links['Discord']} class="flex items-center gap-1 hover:opacity-100 opacity-70 w-fit" target="_blank" rel="noopener noreferrer"><Icon icon="akar-icons:discord-fill" />Discord</a>
         </div>
-        
+
     </div>
 
     <p class="px-2 opacity-50">Copyright KNOVEL 2027. All Rights Reserved.</p>
