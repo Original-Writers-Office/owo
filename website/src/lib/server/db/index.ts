@@ -2,7 +2,7 @@ import { drizzle } from 'drizzle-orm/neon-http';
 import { neon } from '@neondatabase/serverless';
 import 'dotenv/config'
 import * as schema from './schema';
-const DATABASE_URL = process.env.DATABASE_URL!;
+import { DATABASE_URL } from "$app/env/private"
 if (!DATABASE_URL) throw new Error('DATABASE_URL is not set');
 
 const client = neon(DATABASE_URL);
