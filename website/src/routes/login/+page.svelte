@@ -1,7 +1,6 @@
 <script lang="ts">
   import Icon from "@iconify/svelte";
   import { authClient } from "#lib/modules/auth-client.ts";
-
   let loadingProvider = $state<"google" | "discord" | null>(null);
   async function providerAuth(provider: "google" | "discord") {
     loadingProvider = provider;

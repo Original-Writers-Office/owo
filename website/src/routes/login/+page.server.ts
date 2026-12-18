@@ -1,5 +1,5 @@
 import {auth} from '#lib/server/auth.ts'
-import { redirect } from '@sveltejs/kit';
+import { error, redirect } from '@sveltejs/kit';
 
 export const actions = {
   default: async ({request, url}) => {
@@ -24,9 +24,8 @@ async function handleLogin(email: string, password: string, headers: Headers) {
         password,
       }, headers: headers
     })
-
-  } catch (error) {
-    console.log(error)
-  }
     redirect(303, "/")
+  } catch (err) {
+    error(404, "An error occured.")
+  }
 }

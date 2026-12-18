@@ -43,9 +43,9 @@
         onclick={() => (open = !open)}
     >
         {#if app.user?.image}
-            <img alt="Your Profile-Pic" class="pointer-events-none md:w-12" src={app.user.image} />
+            <img referrerpolicy="no-referrer" alt={`${app.user?.username}'s profile`} class="pointer-events-none md:w-12" src={app.user?.image} />
         {:else}
-            <img alt="Your Profile-Pic" class="pointer-events-none md:w-12" src={ProfilePicPlaceholder} />
+            <img referrerpolicy="no-referrer" alt="Your Profile-Pic" class="pointer-events-none md:w-12" src={ProfilePicPlaceholder} />
         {/if}
     </button>
 

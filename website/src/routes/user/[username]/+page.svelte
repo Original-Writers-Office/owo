@@ -26,7 +26,7 @@
 <main class="flex-1 flex flex-col w-full min-w-0 max-w-full mx-auto py-5 gap-2">
     <!-- USER INFO -->
     <div class="flex items-center gap-4 min-w-0 md:my-5 mx-auto">
-        <img alt="profile-pic" class="w-30 h-30 rounded-full" src={(queryUserData.image !== null ? queryUserData.image : ProfilePicPlaceholder)} />
+        <img referrerpolicy="no-referrer" alt="profile-pic" class="w-30 h-30 rounded-full" src={(queryUserData.image !== null ? queryUserData.image : ProfilePicPlaceholder)} />
         <div class="min-w-0">
             <h1 class="p-2">@{page.params?.username}</h1>
             <div class="opacity-30 px-2">

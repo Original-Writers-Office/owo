@@ -46,6 +46,7 @@
 		"drizzle-orm": "^0.45.4",
 		"isomorphic-dompurify": "^4.10.0",
 		"marked": "^18.4.1",
-		"resend": "^6.44.0"
+		"resend": "^6.44.0",
+		"unique-username-generator": "^1.5.1"
 	}
 }
