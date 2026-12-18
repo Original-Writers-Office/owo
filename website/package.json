@@ -1,52 +1,55 @@
 {
-	"name": "website",
-	"version": "0.0.1",
-	"private": true,
-	"type": "module",
-	"imports": {
-		"#lib": "./src/lib/index.js",
-		"#lib/*": "./src/lib/*"
-	},
-	"scripts": {
-		"dev": "vite dev",
-		"build": "vite build",
-		"preview": "vite preview",
-		"prepare": "svelte-kit sync || echo ''",
-		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
-		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
-		"db:push": "drizzle-kit push",
-		"db:generate": "drizzle-kit generate",
-		"db:migrate": "drizzle-kit migrate",
-		"db:studio": "drizzle-kit studio"
-	},
-	"devDependencies": {
-		"@iconify/svelte": "^5.2.5",
-		"@neondatabase/serverless": "^1.2.1",
-		"@sveltejs/adapter-auto": "^8.0.1",
-		"@sveltejs/kit": "^3.2.0",
-		"@sveltejs/vite-plugin-svelte": "^7.3.1",
-		"@tailwindcss/vite": "^4.3.5",
-		"@types/node": "^24",
-		"drizzle-kit": "^0.31.11",
-		"postgres": "^4.3.0",
-		"svelte": "^5.57.3",
-		"svelte-check": "^4.7.8",
-		"tailwindcss": "^4.3.5",
-		"typescript": "^6.0.3",
-		"vite": "^8.3.8"
-	},
-	"dependencies": {
-		"@fontsource-variable/host-grotesk": "^5.3.1",
-		"@fontsource-variable/league-gothic": "^5.3.1",
-		"@fontsource-variable/plus-jakarta-sans": "^5.3.1",
-		"@fontsource/instrument-serif": "^5.3.1",
-		"@fontsource/notable": "^5.3.1",
-		"better-auth": "^1.7.30",
-		"dotenv": "^18.0.10",
-		"drizzle-orm": "^0.45.4",
-		"isomorphic-dompurify": "^4.10.0",
-		"marked": "^18.4.1",
-		"resend": "^6.44.0",
-		"unique-username-generator": "^1.5.1"
-	}
+  "name": "website",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#lib": "./src/lib/index.js",
+    "#lib/*": "./src/lib/*"
+  },
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "preview": "bun run build && wrangler dev",
+    "prepare": "svelte-kit sync || echo ''",
+    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+    "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
+    "db:push": "drizzle-kit push",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:studio": "drizzle-kit studio",
+    "deploy": "bun run build && wrangler deploy",
+    "cf-typegen": "wrangler types"
+  },
+  "devDependencies": {
+    "@iconify/svelte": "^5.2.5",
+    "@neondatabase/serverless": "^1.2.1",
+    "@sveltejs/adapter-cloudflare": "^8",
+    "@sveltejs/kit": "^3.2.0",
+    "@sveltejs/vite-plugin-svelte": "^7.3.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^24",
+    "drizzle-kit": "^0.31.11",
+    "postgres": "^4.3.0",
+    "svelte": "^5.57.3",
+    "svelte-check": "^4.7.8",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3",
+    "vite": "^8.3.8",
+    "wrangler": "^4.176.0"
+  },
+  "dependencies": {
+    "@fontsource-variable/host-grotesk": "^5.3.1",
+    "@fontsource-variable/league-gothic": "^5.3.1",
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
+    "@fontsource/instrument-serif": "^5.3.1",
+    "@fontsource/notable": "^5.3.1",
+    "better-auth": "^1.7.30",
+    "dotenv": "^18.0.10",
+    "drizzle-orm": "^0.45.4",
+    "isomorphic-dompurify": "^4.10.0",
+    "marked": "^18.4.1",
+    "resend": "^6.44.0",
+    "unique-username-generator": "^1.5.1"
+  }
 }
