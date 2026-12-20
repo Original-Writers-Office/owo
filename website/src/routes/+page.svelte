@@ -1,6 +1,9 @@
 <script lang="ts">
     // Navbar
     import Nav from "#lib/components/Elements/Nav.svelte";
+
+    // Wordmark
+    import KnovelWordmark from "#lib/assets/images/knovel/logo.svg"
     
     // Sections
     import HighestRatedSection from "#lib/components/Sections/Home/HighestRated.svelte";
@@ -26,7 +29,7 @@
 </script>
 
 <main class="flex-1 flex flex-col mx-auto gap-2 min-w-0">
-
+    
     <!-- Navigation Section -->
     <Nav />
 
