@@ -7,7 +7,8 @@
     const novelSlug = $derived(params.webnovel);
 </script>
 
-<div class="flex flex-col mx-auto md:py-15 md:px-20 min-w-0 w-full">
+<div class="flex flex-col mx-auto md:py-10 py-5 gap-5 md:px-20 min-w-0 w-full">
+    
     <!-- COVER & Info -->
     <div class="min-w-0 flex flex-col md:flex-row mx-auto gap-5 md:gap-2 min-h-0 items-stretch">
         <img class="w-75" src={CoverPlaceholder} alt="Cover">

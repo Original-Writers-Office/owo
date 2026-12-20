@@ -53,4 +53,4 @@
     </div>
 
 </main>
-<p class="p-2 opacity-50 text-center">Copyright Knovel 2027. All Rights Reserved.</p>
+<p class="p-2 opacity-50 text-center">Copyright © Knovel 2027. All Rights Reserved.</p>
