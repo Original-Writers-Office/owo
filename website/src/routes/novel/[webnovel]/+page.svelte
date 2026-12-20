@@ -15,11 +15,17 @@
             
             <!-- BUTTONS -->
             <div class="flex items-center gap-0.75 absolute bottom-0 w-full">
-                <button class="flex-1 px-3 py-2 justify-center bg-indigo-400 hover:invert cursor-pointer hover:bg-black shrink-0 rounded-md flex items-center gap-0.75">
+                <button class="px-3 py-2 justify-center bg-indigo-400 hover:invert cursor-pointer hover:bg-black shrink-0 rounded-md flex items-center gap-1">
                     <span class="text-ui"><Icon icon="material-symbols:play-arrow-rounded" /></span>Start Reading
                 </button>
-                <button class="flex-1 px-5 py-2 justify-center hover:invert cursor-pointer hover:bg-black border border-indigo-400 rounded-md flex items-center gap-0.75">
+                <button class="px-3 py-2 justify-center hover:invert cursor-pointer hover:bg-black border border-indigo-400 rounded-md flex items-center gap-0.75">
                     <span class="text-ui"><Icon icon="material-symbols:bookmark-outline" /></span>Bookmark
+                </button>
+                <button class="p-2 justify-center border hover:invert cursor-pointer hover:bg-black border-indigo-400 rounded-md flex items-center gap-0.75">
+                    <span class="text-ui"><Icon icon="material-symbols:star" /></span>
+                </button>
+                <button class="p-2 justify-center border hover:invert cursor-pointer hover:bg-black border-indigo-400 rounded-md flex items-center gap-0.75">
+                    <span class="text-ui"><Icon icon="material-symbols:info" /></span>
                 </button>
                 <button class="p-2 justify-center border hover:invert cursor-pointer hover:bg-black border-indigo-400 rounded-md flex items-center gap-0.75">
                     <span class="text-ui"><Icon icon="material-symbols:share" /></span>
