@@ -43,6 +43,7 @@
     "@fontsource-variable/host-grotesk": "^5.3.1",
     "@fontsource-variable/league-gothic": "^5.3.1",
     "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
+    "@fontsource/dm-serif-display": "5.3.1",
     "@fontsource/instrument-serif": "^5.3.1",
     "@fontsource/notable": "^5.3.1",
     "better-auth": "^1.7.30",

@@ -6,11 +6,12 @@
 @import '@fontsource-variable/league-gothic';
 @import '@fontsource-variable/host-grotesk';
 @import '@fontsource/instrument-serif';
+@import '@fontsource/dm-serif-display';
 
 :root {
     /* OWO Main Theme */
     --theme-font: "Plus Jakarta Sans Variable";
-    --theme-title: "League Gothic Variable";
+    --theme-title: "DM Serif Display";
     --theme-user: "Instrument Serif";
     --theme-text: #F5F5F7;
     /* OWO Main Dark Theme */

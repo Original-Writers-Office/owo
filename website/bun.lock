@@ -8,6 +8,7 @@
         "@fontsource-variable/host-grotesk": "^5.3.1",
         "@fontsource-variable/league-gothic": "^5.3.1",
         "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
+        "@fontsource/dm-serif-display": "5.3.1",
         "@fontsource/instrument-serif": "^5.3.1",
         "@fontsource/notable": "^5.3.1",
         "better-auth": "^1.7.30",
@@ -146,6 +147,8 @@
     "@fontsource-variable/league-gothic": ["@fontsource-variable/league-gothic@5.3.1", "", {}, "sha512-u4XcsixkEvszCAhZSE1bH1kY+NHFfivNRwt+JDab3BXkhJnpXZlsLBJNevx0Gn6EZ6pZAr+FLFH07OPsoPY4kA=="],
 
     "@fontsource-variable/plus-jakarta-sans": ["@fontsource-variable/plus-jakarta-sans@5.3.1", "", {}, "sha512-gAU0yNCltN+rvUKNdc5KkVfI8fli4yNd9LFvxQd+EQ7qArbV9CmcfrrDQMZvKYQat6XDqpQSOVZr0OKOJopqEg=="],
+
+    "@fontsource/dm-serif-display": ["@fontsource/dm-serif-display@5.3.1", "", {}, "sha512-+Vq8Hb+npY4D/b2kgYMCBFuaMYHM0zfZy/rAdZ032qbt/RHCuvXfEYVbyF7OgK3oq2WaO5ZPf6lnxZUahZnG0w=="],
 
     "@fontsource/instrument-serif": ["@fontsource/instrument-serif@5.3.1", "", {}, "sha512-Z1xRLMeqGfl774ebhwMG7LeOjheQVb/y8vonL7stYirkT/tKA506JJr2Pa0gwHBaiYMMf6CN+cw9bpPhBKdhHQ=="],
 

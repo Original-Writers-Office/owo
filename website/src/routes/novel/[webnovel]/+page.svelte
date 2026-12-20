@@ -5,36 +5,56 @@
     import Icon from '@iconify/svelte';
     const { params } = $props();
     const novelSlug = $derived(params.webnovel);
+
+    const genres = [
+      "Romance", 
+      "Thriller", 
+      "Drama",
+      "Fantasy"
+    ]
 </script>
 
 <div class="flex flex-col mx-auto md:py-10 py-5 gap-5 md:px-20 min-w-0 w-full">
-    
+
+    <!-- TITLE (and alternative titles) -->
+    <div class="min-w-0">
+        <div class="text-[12px] opacity-redundant min-w-0 flex flex-wrap gap-0.5">
+            <!-- <div class="flex flex-row">
+                <p>Lord of the Mysteries,</p>
+            </div>
+            <div class="flex flex-row">
+                <p>Lord of the Mysteries,</p>
+            </div>
+            <div class="flex flex-row">
+                <p>Lord of the Mysteries,</p>
+            </div>
+            <div class="flex flex-row">
+                <p>Lord of the Mysteries,</p>
+            </div> -->
+        </div>
+        <h1 class="font-title opacity-normal text-2xl md:text-4xl min-w-0 max-w-220 line-clamp-2">Lord of Mysteries</h1>
+    </div>
+
     <!-- COVER & Info -->
     <div class="min-w-0 flex flex-col md:flex-row mx-auto gap-5 md:gap-2 min-h-0 items-stretch">
         <img class="w-75" src={CoverPlaceholder} alt="Cover">
         <div class="flex flex-col max-w-full md:max-w-150 min-w-0 contain-inline-size md:contain-none gap-2 relative">
             
-            <!-- TITLE AND TAGS/GENRE -->
+            <!-- GENRE / TAGS -->
             <div class="flex flex-col gap-2">
-                <!-- TITLE (and alternative titles) -->
-                <div>
-                    <div class="text-[12px] opacity-redundant min-w-0 flex flex-wrap gap-0.5">
-                        <div class="flex flex-row">
-                            <p>Lord of the Mysteries,</p>
-                        </div>
-                        <div class="flex flex-row">
-                            <p>Lord of the Mysteries,</p>
-                        </div>
-                        <div class="flex flex-row">
-                            <p>Lord of the Mysteries,</p>
-                        </div>
-                        <div class="flex flex-row">
-                            <p>Lord of the Mysteries,</p>
-                        </div>
-                    </div>
-                    <h1 class="font-title opacity-normal uppercase text-2xl md:text-4xl min-w-0 max-w-80 md:max-w-150 line-clamp-1">Lord of Mysteries</h1>
+                
+                <!-- GENRE -->
+                <div class="flex items-center flex-wrap gap-2.75 line-clamp-1 overflow-hidden">
+                    {#each genres as ContentGenre, i}
+                        {#if i > 0}
+                            <h1 class="text-[10px] opacity-redundant">
+                                <Icon icon="material-symbols:asterisk-rounded" />
+                            </h1>
+                        {/if}
+                        <Badge text={ContentGenre} theme="opacity-normal text-[12px]" />
+                    {/each}
                 </div>
-    
+                
                 <!-- Tags -->
                 <div class="flex flex-wrap gap-0.75 max-h-11.5 overflow-hidden">
                     <Badge text="Other Worldly Setting" theme="badge-tag" />
