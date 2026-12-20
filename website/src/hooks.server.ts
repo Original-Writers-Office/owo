@@ -18,7 +18,8 @@ function redirectForce(event: RequestEvent, path: string) {
 }
 
 export async function handle({ event, resolve }) {
-  
+
+  // if unhealthy
   if (STATUS > 0) {
     switch (STATUS) {
       case 1:
@@ -32,7 +33,7 @@ export async function handle({ event, resolve }) {
         break
     }
   }
-  
+
   const session = await auth.api.getSession({ headers: event.request.headers });
   event.locals.user = session?.user
   event.locals.session = session?.session

@@ -31,7 +31,7 @@
                             <p>Lord of the Mysteries,</p>
                         </div>
                     </div>
-                    <h1 class="font-title opacity-normal uppercase text-2xl md:text-4xl min-w-0 max-w-80 md:max-w-150 line-clamp-1">Lord of Mysteries Lord of Mysteries Lord of Mysteries Mysteries Mysteries</h1>
+                    <h1 class="font-title opacity-normal uppercase text-2xl md:text-4xl min-w-0 max-w-80 md:max-w-150 line-clamp-1">Lord of Mysteries</h1>
                 </div>
     
                 <!-- Tags -->

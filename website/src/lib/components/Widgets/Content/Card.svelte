@@ -5,9 +5,14 @@
 
     // Flags
     import LangEN from "#lib/assets/images/flags/gb.svg"
+    import { goto } from "$app/navigation";
+
+    function handleClick() {
+      goto('/novel/lord-of-mysteries')
+    }
 </script>
 
-<div class="group group-hover:outline-white/50 cursor-pointer flex flex-col w-1/3 md:w-[calc(16.667%-4px)] p-1 shrink-0 snap-start rounded-md">
+<button onclick={() => handleClick()} class="group group-hover:outline-white/50 cursor-pointer flex flex-col w-1/3 md:w-[calc(16.667%-4px)] p-1 shrink-0 snap-start rounded-md">
     <div class="relative overflow-hidden rounded-md outline-2 outline-transparent group-hover:outline-white/50">
         <img alt="cover-art" src={CoverPlaceholder} class="w-full shrink-0 snap-start overflow-hidden">
 
@@ -38,4 +43,4 @@
             <h1 class="opacity-70 group-hover:opacity-100 text-[13px]">Lord of Mysteries</h1>
         </div>
     {/if}
-</div>
+</button>
