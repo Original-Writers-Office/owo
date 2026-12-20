@@ -13,7 +13,7 @@
 
 
 <div class="relative">
-    <main class="group bg-black/90 opacity-70 flex gap-0.5 p-1 rounded-md w-full md:min-w-85">
+    <main class="group bg-black/90 opacity-70 flex gap-0.5 p-1 rounded-md w-full md:min-w-70">
         <input bind:value={searchQueryString} class="group-focus:opacity-100 outline-0 min-w-0 rounded-md py-1.5 px-4 w-full" placeholder="Search">
         <button class="hover:bg-white/5 aspect-square rounded-md p-2 text-ui">
             <Icon icon="material-symbols:search-rounded"/>

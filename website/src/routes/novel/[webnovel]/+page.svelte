@@ -104,8 +104,9 @@
             <!-- BUTTONS -->
             <div class="md:flex-1 md:relative w-full">
                 <div class="md:absolute md:bottom-0 flex items-center gap-0.75 md:w-full contain-inline-size">
-                    <button class="p-2 md:px-3 md:py-2 justify-center bg-indigo-400 hover:invert cursor-pointer hover:bg-black shrink-0 rounded-md flex items-center gap-1">
-                        <span class="text-ui"><Icon icon="material-symbols:play-arrow-rounded" /></span><span class="text-[12px]">Start Reading</span>
+                    <button class="group p-2 md:px-3 md:py-2 justify-center bg-indigo-400 hover:invert cursor-pointer hover:bg-black shrink-0 rounded-md flex items-center gap-1">
+                        <span class="text-ui"><Icon icon="material-symbols:play-arrow-rounded" /></span>
+                        <span class="text-[12px]">Start Reading</span>
                     </button>
                     <button class="p-2 md:px-3 md:py-2 justify-center hover:invert cursor-pointer hover:bg-black border border-indigo-400 rounded-md flex items-center gap-0.75">
                         <span class="text-ui"><Icon icon="material-symbols:bookmark-outline" /></span><span class="hidden md:flex text-[12px]">Bookmark</span>
