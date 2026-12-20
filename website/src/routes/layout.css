@@ -152,11 +152,11 @@
     grid-template-columns: 2.5rem minmax(0, 2fr) minmax(0, 1.5fr) 6.5rem 5.5rem 9.5rem;
 }
 @utility scrollbar {
-    @apply no-scrollbar;
-  /*scrollbar-width: thin;
-  scrollbar-color: #0D0D0D black;
-  */
+    /*@apply no-scrollbar;*/
+    scrollbar-width: thin;
+    scrollbar-color: #0D0D0D black;
 }
+
 @utility no-scrollbar {
   /* Firefox */
   scrollbar-width: none;
@@ -170,5 +170,4 @@
 
 html, body {
     background-color: var(--theme-main);
-    @apply no-scrollbar;
 }
