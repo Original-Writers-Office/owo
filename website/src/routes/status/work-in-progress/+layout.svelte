@@ -5,7 +5,7 @@
 </script>
 
 <svelte:head>
-    <title>knovel - Work in Progress</title>
+    <title>Work in Progress</title>
 </svelte:head>
 
 <main>

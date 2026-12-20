@@ -7,7 +7,7 @@
     <img alt="cover-art" src={CoverPlaceholder} class="w-full outline-2 group-hover:outline-white/50 outline-transparent rounded-md shrink-0 snap-start overflow-hidden">
     {#if !hideTitle}
         <div class="w-full overflow-hidden line-clamp-2">
-            <h1 class="opacity-70 group-hover:opacity-100">Lord of the Mysteries</h1>
+            <h1 class="opacity-70 group-hover:opacity-100">Lord of Mysteries</h1>
         </div>
     {/if}
 </div>
