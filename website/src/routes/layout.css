@@ -6,17 +6,26 @@
 @import '@fontsource-variable/league-gothic';
 @import '@fontsource-variable/host-grotesk';
 @import '@fontsource/instrument-serif';
+@import '@fontsource/dm-serif-display';
 
 :root {
     /* OWO Main Theme */
     --theme-font: "Plus Jakarta Sans Variable";
-    --theme-title: "League Gothic Variable";
+    --theme-title: "DM Serif Display";
     --theme-user: "Instrument Serif";
     --theme-text: #F5F5F7;
     /* OWO Main Dark Theme */
     --theme-main: #0D0D0D;
     --theme-main-background: linear-gradient(180deg,rgba(13, 13, 13, 1) 0%, rgba(13, 13, 13, 1) 100%);
     --icon-size: 24px;
+
+    /* DURATION SMOOTHNESS */
+    --animation-duration: 100ms;
+
+    /* OPACITY VALUES */
+    --opacity-normal: 70%;
+    --opacity-mild: 40%;
+    --opacity-redundant: 30%;
 }
 
 @theme inline {
@@ -26,6 +35,9 @@
     --font-user: var(--theme-user);
     --color-text: var(--theme-text);
     --text-ui: var(--icon-size);
+    --opacity-normal: var(--opacity-normal);
+    --opacity-mild: var(--opacity-mild);
+    --opacity-redundant: var(--opacity-redundant);
 }
 
 
@@ -52,6 +64,9 @@
     }
     .badge-userinfo {
         @apply px-2 py-px rounded-md bg-black/30 border border-white/10;
+    }
+    .badge-tag {
+        @apply text-[8px] opacity-normal px-1 py-1 h-5 rounded-md duration-ui bg-white/15 cursor-pointer;
     }
 }
 
@@ -130,15 +145,19 @@
         }
 }
 
+
+@utility duration-ui {
+    transition-duration: var(--animation-duration);
+}
 @utility bookmark-cols {
     grid-template-columns: 2.5rem minmax(0, 2fr) minmax(0, 1.5fr) 6.5rem 5.5rem 9.5rem;
 }
 @utility scrollbar {
-    @apply no-scrollbar;
-  /*scrollbar-width: thin;
-  scrollbar-color: #0D0D0D black;
-  */
+    /*@apply no-scrollbar;*/
+    scrollbar-width: thin;
+    scrollbar-color: #0D0D0D black;
 }
+
 @utility no-scrollbar {
   /* Firefox */
   scrollbar-width: none;
@@ -152,5 +171,4 @@
 
 html, body {
     background-color: var(--theme-main);
-    @apply no-scrollbar;
 }

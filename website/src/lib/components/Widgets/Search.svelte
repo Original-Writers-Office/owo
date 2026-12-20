@@ -13,16 +13,15 @@
 
 
 <div class="relative">
-    <main class="group bg-black/90 opacity-70 flex gap-0.5 p-1 rounded-md w-full md:min-w-85">
-        <input bind:value={searchQueryString} class="group-focus:opacity-100 outline-0 min-w-0 rounded-md py-1.5 px-4 w-full" placeholder="Search">
-        <button class="hover:bg-white/5 aspect-square rounded-md p-2 text-ui">
+    <main class="group bg-white/10 opacity-70 flex gap-0.5 p-1 rounded-full w-full md:min-w-70">
+        <div class="aspect-square rounded-md p-2 text-ui">
             <Icon icon="material-symbols:search-rounded"/>
-        </button>
-    
+        </div>
+        <input bind:value={searchQueryString} class="group-focus:opacity-100 outline-0 min-w-0 rounded-md py-1.5 px-1 w-full" placeholder="Search">
     </main>
     
     {#if searchQueryString.length > 0}
-        <div class="absolute backdrop-blur-xl opacity-100 p-3 top-11 z-10 bg-black/90 rounded-b-md min-h-20 w-full">
+        <div class="absolute opacity-100 p-3 top-13 z-10 bg-neutral-800 rounded-xl min-h-20 w-full">
             {#if searchQueryResults.length == 0}
                 <h1 class="opacity-70 px-1 text-[12px] truncate">No Results for '{searchQueryString}'</h1>
             {:else}
@@ -55,8 +54,6 @@
                     {/each}
                 </div>
             {/if}
-            
-            
         </div>
     {/if}
 </div>

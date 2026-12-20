@@ -37,16 +37,17 @@
     onmouseenter={() => (open = true)}
     onmouseleave={() => (open = false)}>
     <button
-        class="cursor-pointer hover:bg-white/7 rounded-full overflow-hidden w-10 md:w-12 flex items-center"
+        class="cursor-pointer hover:bg-white/7 rounded-full w-10 overflow-hidden md:w-12 flex items-center"
         aria-haspopup="menu"
         aria-expanded={open}
         onclick={() => (open = !open)}
     >
         {#if app.user?.image}
-            <img referrerpolicy="no-referrer" alt={`${app.user?.username}'s profile`} class="pointer-events-none md:w-12" src={app.user?.image} />
+            <img referrerpolicy="no-referrer" alt={`${app.user?.username}'s profile`} class="rounded-full pointer-events-none md:w-12" src={app.user?.image} />
         {:else}
-            <img referrerpolicy="no-referrer" alt="Your Profile-Pic" class="pointer-events-none md:w-12" src={ProfilePicPlaceholder} />
+            <img referrerpolicy="no-referrer" alt="Your Profile-Pic" class="rounded-full pointer-events-none md:w-12" src={ProfilePicPlaceholder} />
         {/if}
+
     </button>
 
     {#if open}
@@ -63,6 +64,7 @@
                 ></div>
                 <div class="flex flex-col px-1.5">
                         {#if app.user}
+                            
                             <div class="pb-1.5 border-b border-white/15">
                                 <a href={`/user/${app.user?.username}`} role="menuitem" class="flex items-center gap-1.5 hover:opacity-100 w-full cursor-pointer text-[12px] py-1.5 px-2 rounded-md opacity-70">
                                     <Icon class="text-[13px]" icon={GlobalIconography['Profile']} /> Profile
