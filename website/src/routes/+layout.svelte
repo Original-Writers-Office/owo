@@ -9,11 +9,11 @@
 	import type { Snippet } from "svelte"
 	let { data, children }: { data: LayoutData, children: Snippet } = $props();
 	import { ApplicationState, setApplication } from '#lib/modules/app.svelte.ts';
+	const user = $derived(data.user)
 	const app = new ApplicationState(data.user)
 	setApplication(app)
-	
 	$effect.pre(() => {
-		app.user = data.user
+		app.user = data.user;
 	})
 </script>
 

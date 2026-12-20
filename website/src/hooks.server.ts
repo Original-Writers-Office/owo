@@ -9,7 +9,7 @@ enum STATUS_CODE {
   SERVERS_DOWN,
   WORK_IN_PROGRESS
 }
-const STATUS: number = STATUS_CODE.WORK_IN_PROGRESS;
+const STATUS: number = STATUS_CODE.HEALTHY;
 
 function redirectForce(event: RequestEvent, path: string) {
   if (!event.url.pathname.startsWith(`/status${path}`)) {
